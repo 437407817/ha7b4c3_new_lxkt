@@ -227,9 +227,10 @@ typedef struct
 
 
 
-#define MAX_BUF_COM06_R_SIZE 					12  //如果用SCB_CleanInvalidateDCache_by_Addr，需要MAX_BUF_R_SIZE比接收数据最大值大1
-#define MAX_RING_BUFF_COM06_SIZE 			MAX_BUF_COM06_R_SIZE*3
-
+//#define MAX_BUF_COM06_R_SIZE 					200  //如果用SCB_CleanInvalidateDCache_by_Addr，需要MAX_BUF_R_SIZE比接收数据最大值大1
+//#define MAX_RING_BUFF_COM06_SIZE 			MAX_BUF_COM06_R_SIZE*3
+#define MAX_BUF_COM06_R_SIZE            COM06_UNIFIED_FRAME_MAX_LEN
+#define MAX_RING_BUFF_COM06_SIZE        (COM06_UNIFIED_FRAME_MAX_LEN * 3U)
 
 
 #define DMA_COM06_USARTx 														USART_COM06_COM485

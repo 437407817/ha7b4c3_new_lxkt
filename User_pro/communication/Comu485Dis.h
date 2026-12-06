@@ -2,8 +2,7 @@
 #define	__COMU485DIS_H
 
 
-#include "stm32fxxx.h"
-
+#include "stm32_FH_xxx.h"
 #include "./usart/p_data_queue.h"
 
 //void comu_SendslaveRectifydata(void);

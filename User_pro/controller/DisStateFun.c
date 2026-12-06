@@ -16,7 +16,12 @@
 //#include "./service/StandbyMechineFun.h"
 //#include "./service/StartMechineFun.h"
 //#include "./service/StopMechineFun.h"
-
+#include "./service/StopMechineFun.h"
+#include "./TaskFun.h"
+#include "./TaskSema.h"
+#include "./controller/TaskSingleWork.h"
+#include "./service/MiddleTransferFun.h"
+#include "./project_API/hardware_interface_api.h"   
 
 
 extern str_ScreenSettingDataState GV_ScreenSettingDataState;
@@ -113,7 +118,7 @@ switch(GV_ScreenSetRunBoardState.Set_ChargeStateSelect[changeboard_id]){
 
 
 #include "./screen/ScreenSendFun.h"
-
+#include "./service/SlaveSend.h"
 #include <string.h>
 //#include "./usart/bsp_485_usart.h"  
 
@@ -210,15 +215,15 @@ void MaintainStateRun_Start(uint8_t launchboardnum){
 
 	SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t *)GV_ScreenSetRunBoardState.Set_NowSingleRunState,16,"Set_NowSingleRunState ==");
 	
-//SendCommu485data();
+SendToSlaveCommu485data();
 
 	
 	//SuspendTaskHandler(Handle_CheckStop_CommuOverTimeFalg);  
 			if(GV_ScreenSetRunBoardState.Set_NowRunState!=EM_RunState_Run){
 						GV_ScreenSetRunBoardState.Set_NowRunState=EM_RunState_Run;
 //SetTaskHandlerTimeRload
-//				SetTaskHandlerTimeRloadAndChangeState(&Handle_SendVolDataToScreenAndAskSlave,ASK_SLAVE_WORK_DUTY_TIME,1);
-//				ResumeTaskHandler(Handle_CheckStop_ALLBoard_FinishWork);
+				SetTaskHandlerTimeRloadAndChangeState(&Handle_SendVolDataToScreenAndAskSlave,ASK_SLAVE_WORK_DUTY_TIME,1);
+				ResumeTaskHandler(Handle_CheckStop_ALLBoard_FinishWork);
 //				SetTaskHandlerTimeRloadAndChangeState(&Handle_CheckStop_ALLBoard_FinishWork,4000,1);
 //       TurnFan_ON;
 					SYSTEM_DEBUG("\n **********TurnFan_ON ");
@@ -240,7 +245,7 @@ void MaintainStateRun_SingleBoard_Stop(uint8_t launchboardnum,uint8_t ifsend){
 	}
 
 		if(ifsend==1){
-//	SendCommu485data();
+	SendCommu485data();
 	}
 
 
@@ -287,7 +292,7 @@ GV_ComuBoardState.commu_finishwork_Old_FLAG=0;
 GV_ComuBoardState.commu_needfinishwork_FLAG=0;
 	
 			if(ifsend==1){
-//	SendCommu485data();
+	SendCommu485data();
 	}
 	
 SYSTEM_INFO("\n **********ALLboardStop**********\n");
@@ -344,13 +349,13 @@ void MaintainState_lostPowerResume(void){
 //	comu_Sendslave_Rundata();
 //		delay_ms(200);
 //	}
-//	SendCommu485data();
+	SendCommu485data();
 	SYSTEM_DEBUG("\n **********here ");
 	//SD_BeginSave_Fun();
 	
 	//SuspendTaskHandler(Handle_CheckStop_CommuOverTimeFalg);  
-//SetTaskHandlerTimeRloadAndChangeState(&Handle_SendVolDataToScreenAndAskSlave,ASK_SLAVE_WORK_DUTY_TIME,1);
-//	ResumeTaskHandler(Handle_CheckStop_ALLBoard_FinishWork);
+SetTaskHandlerTimeRloadAndChangeState(&Handle_SendVolDataToScreenAndAskSlave,ASK_SLAVE_WORK_DUTY_TIME,1);
+	ResumeTaskHandler(Handle_CheckStop_ALLBoard_FinishWork);
 	
 }
 
@@ -391,9 +396,9 @@ if(GV_ComuBoardState.commu_ErrorBoardNo!=0){
 		&&(GV_ComuBoardState.commu_F_ErrorBoardNo_EnterInFLAG[GV_ComuBoardState.commu_ErrorBoardNo-1]==0)){
 	if(GV_ScreenSetRunBoardState.Set_NowSingleRunState[GV_ComuBoardState.commu_ErrorBoardNo-1]!=EM_RunState_Stop){
 	
-//	StopBoardFunByBoardId(GV_ComuBoardState.commu_ErrorBoardNo-1,EM_NotSend);
+	StopBoardFunByBoardId(GV_ComuBoardState.commu_ErrorBoardNo-1,EM_NotSend);
 //	TurnWrong_led_ON;
-//		GetWrongLed_STATEAndled_ON;
+		GetWrongLed_STATEAndled_ON;
 		GV_ComuBoardState.commu_F_ErrorBoardNo_EnterInFLAG[GV_ComuBoardState.commu_ErrorBoardNo-1]=1;
 	}
 	}

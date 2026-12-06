@@ -71,8 +71,8 @@ static uint8_t COM05_rcvBuf[MAX_BUF_COM05_R_SIZE];
 STR_RCV_DMA_que_data RcvDmaQue_COM05_Data={0};
 
 
-static uint8_t COM06_ringBuf[MAX_RING_BUFF_COM06_SIZE];
-static uint8_t COM06_rcvBuf[MAX_BUF_COM06_R_SIZE];
+__ALIGNED(32) static uint8_t COM06_ringBuf[MAX_RING_BUFF_COM06_SIZE];
+__ALIGNED(32) static uint8_t COM06_rcvBuf[MAX_BUF_COM06_R_SIZE];
 STR_RCV_DMA_que_data RcvDmaQue_COM06_Data={0};
 
 

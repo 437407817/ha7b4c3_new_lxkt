@@ -83,8 +83,11 @@
 
 
 
+/* ==================== 迪文屏 / COM06 协议统一最大帧长基准 ==================== */
+/* 以后只需修改这一个数值（建议为 32 的整数倍，且 >= 实际最大整帧长度） */
+#define COM06_UNIFIED_FRAME_MAX_LEN     (256U)
 
-
+#define COM06_UNIFIED_SEND_MAX_LEN     (256U)
 
 //#define HAL_GPIO_MODULE_ENABLED
 //#define HAL_I2C_MODULE_ENABLED

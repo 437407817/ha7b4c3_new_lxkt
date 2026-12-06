@@ -17,6 +17,9 @@
   
 #include "./io/bsp_io_output.h"   
 #include "./sys/sysio.h"
+#include "./project_API/hardware_interface_api.h"   
+
+
 
 typedef struct
 {
@@ -111,45 +114,45 @@ void IO_LED_GPIO_Config(void)
 
 static void Led01_BOARD_ClkEnable(void)
 {
-    LED01_BOARD_GPIO_CLK_ENABLE();
+    LED1_BOARD_GPIO_CLK_ENABLE();
 }
 static void Led02_BOARD_ClkEnable(void)
 {
-    LED02_BOARD_GPIO_CLK_ENABLE();
+    LED2_BOARD_GPIO_CLK_ENABLE();
 }
 static void Led03_BOARD_ClkEnable(void)
 {
-    LED03_BOARD_GPIO_CLK_ENABLE();
+    LED3_BOARD_GPIO_CLK_ENABLE();
 }
 static void Led04_BOARD_ClkEnable(void)
 {
-    LED04_BOARD_GPIO_CLK_ENABLE();
+    LED4_BOARD_GPIO_CLK_ENABLE();
 }
 static void Led05_BOARD_ClkEnable(void)
 {
-    LED05_BOARD_GPIO_CLK_ENABLE();
+    LED5_BOARD_GPIO_CLK_ENABLE();
 }
 
 void IO_LED_BOARD_GPIO_Config(void)
 {
     const CommonGPIOConfig_t ledBoardCfgTable[] =
     {
-        {LED01_BOARD_GPIO_PORT, LED01_BOARD_PIN, Led01_BOARD_ClkEnable},
-        {LED02_BOARD_GPIO_PORT, LED02_BOARD_PIN, Led02_BOARD_ClkEnable},
-        {LED03_BOARD_GPIO_PORT, LED03_BOARD_PIN, Led03_BOARD_ClkEnable},
-        {LED04_BOARD_GPIO_PORT, LED04_BOARD_PIN, Led04_BOARD_ClkEnable},
-				{LED05_BOARD_GPIO_PORT, LED05_BOARD_PIN, Led05_BOARD_ClkEnable},
+        {LED1_BOARD_GPIO_PORT, LED1_BOARD_PIN, Led01_BOARD_ClkEnable},
+        {LED2_BOARD_GPIO_PORT, LED2_BOARD_PIN, Led02_BOARD_ClkEnable},
+        {LED3_BOARD_GPIO_PORT, LED3_BOARD_PIN, Led03_BOARD_ClkEnable},
+        {LED4_BOARD_GPIO_PORT, LED4_BOARD_PIN, Led04_BOARD_ClkEnable},
+				{LED5_BOARD_GPIO_PORT, LED5_BOARD_PIN, Led05_BOARD_ClkEnable},
     };
     uint8_t cnt = sizeof(ledBoardCfgTable)/sizeof(ledBoardCfgTable[0]);
 
     IO_CommonGpioOutputBatchConfig(ledBoardCfgTable, cnt);
 		
 		
-		HAL_GPIO_WritePin(LED01_BOARD_GPIO_PORT, LED01_BOARD_PIN, GPIO_PIN_SET);
-		HAL_GPIO_WritePin(LED02_BOARD_GPIO_PORT, LED02_BOARD_PIN, GPIO_PIN_SET);
-		HAL_GPIO_WritePin(LED03_BOARD_GPIO_PORT, LED03_BOARD_PIN, GPIO_PIN_SET);
-		HAL_GPIO_WritePin(LED04_BOARD_GPIO_PORT, LED04_BOARD_PIN, GPIO_PIN_SET);	
-		HAL_GPIO_WritePin(LED05_BOARD_GPIO_PORT, LED05_BOARD_PIN, GPIO_PIN_SET);			
+		HAL_GPIO_WritePin(LED1_BOARD_GPIO_PORT, LED1_BOARD_PIN, GPIO_PIN_SET);
+		HAL_GPIO_WritePin(LED2_BOARD_GPIO_PORT, LED2_BOARD_PIN, GPIO_PIN_SET);
+		HAL_GPIO_WritePin(LED3_BOARD_GPIO_PORT, LED3_BOARD_PIN, GPIO_PIN_SET);
+		HAL_GPIO_WritePin(LED4_BOARD_GPIO_PORT, LED4_BOARD_PIN, GPIO_PIN_SET);	
+		HAL_GPIO_WritePin(LED5_BOARD_GPIO_PORT, LED5_BOARD_PIN, GPIO_PIN_SET);			
 }
 
 
@@ -161,19 +164,19 @@ void IO_LED_BOARD_GPIO_Config(void)
 
 static void FAN01_BOARD_ClkEnable(void)
 {
-    LED01_BOARD_GPIO_CLK_ENABLE();
+    LED1_BOARD_GPIO_CLK_ENABLE();
 }
 static void FAN02_BOARD_ClkEnable(void)
 {
-    LED02_BOARD_GPIO_CLK_ENABLE();
+    LED2_BOARD_GPIO_CLK_ENABLE();
 }
 static void FAN03_BOARD_ClkEnable(void)
 {
-    LED03_BOARD_GPIO_CLK_ENABLE();
+    LED3_BOARD_GPIO_CLK_ENABLE();
 }
 static void FAN04_BOARD_ClkEnable(void)
 {
-    LED04_BOARD_GPIO_CLK_ENABLE();
+    LED4_BOARD_GPIO_CLK_ENABLE();
 }
 
 
@@ -181,20 +184,20 @@ void IO_FAN_GPIO_Config(void)
 {
     const CommonGPIOConfig_t FANCfgTable[] =
     {
-        {FAN01_GPIO_PORT, FAN01_PIN, FAN01_BOARD_ClkEnable},
-        {FAN02_GPIO_PORT, FAN02_PIN, FAN02_BOARD_ClkEnable},
-        {FAN03_GPIO_PORT, FAN03_PIN, FAN03_BOARD_ClkEnable},
-        {FAN04_GPIO_PORT, FAN04_PIN, FAN04_BOARD_ClkEnable},
+        {FAN1_GPIO_PORT, FAN1_PIN, FAN01_BOARD_ClkEnable},
+        {FAN2_GPIO_PORT, FAN2_PIN, FAN02_BOARD_ClkEnable},
+        {FAN3_GPIO_PORT, FAN3_PIN, FAN03_BOARD_ClkEnable},
+        {FAN4_GPIO_PORT, FAN4_PIN, FAN04_BOARD_ClkEnable},
     };
     uint8_t cnt = sizeof(FANCfgTable)/sizeof(FANCfgTable[0]);
 
     IO_CommonGpioOutputBatchConfig(FANCfgTable, cnt);
 		
 		
-		HAL_GPIO_WritePin(FAN01_GPIO_PORT, FAN01_PIN, GPIO_PIN_SET);
-		HAL_GPIO_WritePin(FAN02_GPIO_PORT, FAN02_PIN, GPIO_PIN_SET);
-		HAL_GPIO_WritePin(FAN03_GPIO_PORT, FAN03_PIN, GPIO_PIN_SET);
-		HAL_GPIO_WritePin(FAN04_GPIO_PORT, FAN04_PIN, GPIO_PIN_SET);		
+		HAL_GPIO_WritePin(FAN1_GPIO_PORT, FAN1_PIN, GPIO_PIN_SET);
+		HAL_GPIO_WritePin(FAN2_GPIO_PORT, FAN2_PIN, GPIO_PIN_SET);
+		HAL_GPIO_WritePin(FAN3_GPIO_PORT, FAN3_PIN, GPIO_PIN_SET);
+		HAL_GPIO_WritePin(FAN4_GPIO_PORT, FAN4_PIN, GPIO_PIN_SET);		
 }
 
 
@@ -202,19 +205,19 @@ void IO_FAN_GPIO_Config(void)
 
 static void RE01_BOARD_ClkEnable(void)
 {
-    RE01_GPIO_CLK_ENABLE();
+    RE1_GPIO_CLK_ENABLE();
 }
 static void RE02_BOARD_ClkEnable(void)
 {
-    RE02_GPIO_CLK_ENABLE();
+    RE2_GPIO_CLK_ENABLE();
 }
 static void RE03_BOARD_ClkEnable(void)
 {
-    RE03_GPIO_CLK_ENABLE();
+    RE3_GPIO_CLK_ENABLE();
 }
 static void RE04_BOARD_ClkEnable(void)
 {
-    RE04_GPIO_CLK_ENABLE();
+    RE4_GPIO_CLK_ENABLE();
 }
 
 
@@ -222,65 +225,65 @@ void IO_RE_GPIO_Config(void)
 {
     const CommonGPIOConfig_t RECfgTable[] =
     {
-        {RE01_GPIO_PORT, RE01_PIN, RE01_BOARD_ClkEnable},
-        {RE02_GPIO_PORT, RE02_PIN, RE02_BOARD_ClkEnable},
-        {RE03_GPIO_PORT, RE03_PIN, RE03_BOARD_ClkEnable},
-        {RE04_GPIO_PORT, RE04_PIN, RE04_BOARD_ClkEnable},
+        {RE1_GPIO_PORT, RE1_PIN, RE01_BOARD_ClkEnable},
+        {RE2_GPIO_PORT, RE2_PIN, RE02_BOARD_ClkEnable},
+        {RE3_GPIO_PORT, RE3_PIN, RE03_BOARD_ClkEnable},
+        {RE4_GPIO_PORT, RE4_PIN, RE04_BOARD_ClkEnable},
     };
     uint8_t cnt = sizeof(RECfgTable)/sizeof(RECfgTable[0]);
 
     IO_CommonGpioOutputBatchConfig(RECfgTable, cnt);
 		
 		
-		HAL_GPIO_WritePin(RE01_GPIO_PORT, RE01_PIN, GPIO_PIN_SET);
-		HAL_GPIO_WritePin(RE02_GPIO_PORT, RE02_PIN, GPIO_PIN_SET);
-		HAL_GPIO_WritePin(RE03_GPIO_PORT, RE03_PIN, GPIO_PIN_SET);
-		HAL_GPIO_WritePin(RE04_GPIO_PORT, RE04_PIN, GPIO_PIN_SET);		
+		HAL_GPIO_WritePin(RE1_GPIO_PORT, RE1_PIN, GPIO_PIN_SET);
+		HAL_GPIO_WritePin(RE2_GPIO_PORT, RE2_PIN, GPIO_PIN_SET);
+		HAL_GPIO_WritePin(RE3_GPIO_PORT, RE3_PIN, GPIO_PIN_SET);
+		HAL_GPIO_WritePin(RE4_GPIO_PORT, RE4_PIN, GPIO_PIN_SET);		
 }
 
 
 
 static void IO485_01_ClkEnable(void)
 {
-    IO485_01_GPIO_CLK_ENABLE();
+    IO485_1_GPIO_CLK_ENABLE();
 }
 static void IO485_02_ClkEnable(void)
 {
-    IO485_02_GPIO_CLK_ENABLE();
+    IO485_2_GPIO_CLK_ENABLE();
 }
 static void IO485_03_ClkEnable(void)
 {
-    IO485_03_GPIO_CLK_ENABLE();
+    IO485_3_GPIO_CLK_ENABLE();
 }
 static void IO485_04_ClkEnable(void)
 {
-    IO485_04_GPIO_CLK_ENABLE();
+    IO485_4_GPIO_CLK_ENABLE();
 }
 static void IO485_05_ClkEnable(void)
 {
-    IO485_05_GPIO_CLK_ENABLE();
+    IO485_5_GPIO_CLK_ENABLE();
 }
 
 void IO485_GPIO_Config(void)
 {
     const CommonGPIOConfig_t RECfgTable[] =
     {
-        {IO485_01_GPIO_PORT, IO485_01_PIN, IO485_01_ClkEnable},
-        {IO485_02_GPIO_PORT, IO485_02_PIN, IO485_02_ClkEnable},
-        {IO485_03_GPIO_PORT, IO485_03_PIN, IO485_03_ClkEnable},
-        {IO485_04_GPIO_PORT, IO485_04_PIN, IO485_04_ClkEnable},
-				{IO485_05_GPIO_PORT, IO485_05_PIN, IO485_05_ClkEnable},
+        {IO485_1_GPIO_PORT, IO485_1_PIN, IO485_01_ClkEnable},
+        {IO485_2_GPIO_PORT, IO485_2_PIN, IO485_02_ClkEnable},
+        {IO485_3_GPIO_PORT, IO485_3_PIN, IO485_03_ClkEnable},
+        {IO485_4_GPIO_PORT, IO485_4_PIN, IO485_04_ClkEnable},
+				{IO485_5_GPIO_PORT, IO485_5_PIN, IO485_05_ClkEnable},
     };
     uint8_t cnt = sizeof(RECfgTable)/sizeof(RECfgTable[0]);
 
     IO_CommonGpioOutputBatchConfig(RECfgTable, cnt);
 		
 		
-		HAL_GPIO_WritePin(IO485_01_GPIO_PORT, IO485_01_PIN, GPIO_PIN_RESET);
-		HAL_GPIO_WritePin(IO485_02_GPIO_PORT, IO485_02_PIN, GPIO_PIN_RESET);
-		HAL_GPIO_WritePin(IO485_03_GPIO_PORT, IO485_03_PIN, GPIO_PIN_RESET);
-		HAL_GPIO_WritePin(IO485_04_GPIO_PORT, IO485_04_PIN, GPIO_PIN_RESET);		
-		HAL_GPIO_WritePin(IO485_05_GPIO_PORT, IO485_05_PIN, GPIO_PIN_RESET);
+		HAL_GPIO_WritePin(IO485_1_GPIO_PORT, IO485_1_PIN, GPIO_PIN_RESET);
+		HAL_GPIO_WritePin(IO485_2_GPIO_PORT, IO485_2_PIN, GPIO_PIN_RESET);
+		HAL_GPIO_WritePin(IO485_3_GPIO_PORT, IO485_3_PIN, GPIO_PIN_RESET);
+		HAL_GPIO_WritePin(IO485_4_GPIO_PORT, IO485_4_PIN, GPIO_PIN_RESET);		
+		HAL_GPIO_WritePin(IO485_5_GPIO_PORT, IO485_5_PIN, GPIO_PIN_RESET);
 }
 
 
@@ -305,23 +308,23 @@ void Test_Led_RunningWater(void)
     HAL_GPIO_WritePin(LED3_GPIO_PORT, LED3_PIN, GPIO_PIN_SET);
     HAL_GPIO_WritePin(LED4_GPIO_PORT, LED4_PIN, GPIO_PIN_SET);
 
-    HAL_GPIO_WritePin(LED01_BOARD_GPIO_PORT, LED01_BOARD_PIN, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(LED02_BOARD_GPIO_PORT, LED02_BOARD_PIN, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(LED03_BOARD_GPIO_PORT, LED03_BOARD_PIN, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(LED04_BOARD_GPIO_PORT, LED04_BOARD_PIN, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(LED05_BOARD_GPIO_PORT, LED05_BOARD_PIN, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(LED1_BOARD_GPIO_PORT, LED1_BOARD_PIN, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(LED2_BOARD_GPIO_PORT, LED2_BOARD_PIN, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(LED3_BOARD_GPIO_PORT, LED3_BOARD_PIN, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(LED4_BOARD_GPIO_PORT, LED4_BOARD_PIN, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(LED5_BOARD_GPIO_PORT, LED5_BOARD_PIN, GPIO_PIN_SET);
 
     //·çÉÈFAN
-    HAL_GPIO_WritePin(FAN01_GPIO_PORT, FAN01_PIN, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(FAN02_GPIO_PORT, FAN02_PIN, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(FAN03_GPIO_PORT, FAN03_PIN, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(FAN04_GPIO_PORT, FAN04_PIN, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(FAN1_GPIO_PORT, FAN1_PIN, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(FAN2_GPIO_PORT, FAN2_PIN, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(FAN3_GPIO_PORT, FAN3_PIN, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(FAN4_GPIO_PORT, FAN4_PIN, GPIO_PIN_SET);
 
     //¼ÌµçÆ÷RE
-    HAL_GPIO_WritePin(RE01_GPIO_PORT, RE01_PIN, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(RE02_GPIO_PORT, RE02_PIN, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(RE03_GPIO_PORT, RE03_PIN, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(RE04_GPIO_PORT, RE04_PIN, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(RE1_GPIO_PORT, RE1_PIN, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(RE2_GPIO_PORT, RE2_PIN, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(RE3_GPIO_PORT, RE3_PIN, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(RE4_GPIO_PORT, RE4_PIN, GPIO_PIN_SET);
 
     //485¿ØÖÆÒý½Å
 //    HAL_GPIO_WritePin(IO485_01_GPIO_PORT, IO485_01_PIN, GPIO_PIN_SET);
@@ -340,21 +343,21 @@ void Test_Led_RunningWater(void)
     HAL_GPIO_WritePin(LED3_GPIO_PORT, LED3_PIN, GPIO_PIN_RESET);
     HAL_GPIO_WritePin(LED4_GPIO_PORT, LED4_PIN, GPIO_PIN_RESET);
 
-    HAL_GPIO_WritePin(LED01_BOARD_GPIO_PORT, LED01_BOARD_PIN, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(LED02_BOARD_GPIO_PORT, LED02_BOARD_PIN, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(LED03_BOARD_GPIO_PORT, LED03_BOARD_PIN, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(LED04_BOARD_GPIO_PORT, LED04_BOARD_PIN, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(LED05_BOARD_GPIO_PORT, LED05_BOARD_PIN, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(LED1_BOARD_GPIO_PORT, LED1_BOARD_PIN, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(LED2_BOARD_GPIO_PORT, LED2_BOARD_PIN, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(LED3_BOARD_GPIO_PORT, LED3_BOARD_PIN, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(LED4_BOARD_GPIO_PORT, LED4_BOARD_PIN, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(LED5_BOARD_GPIO_PORT, LED5_BOARD_PIN, GPIO_PIN_RESET);
 
-    HAL_GPIO_WritePin(FAN01_GPIO_PORT, FAN01_PIN, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(FAN02_GPIO_PORT, FAN02_PIN, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(FAN03_GPIO_PORT, FAN03_PIN, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(FAN04_GPIO_PORT, FAN04_PIN, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(FAN1_GPIO_PORT, FAN1_PIN, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(FAN2_GPIO_PORT, FAN2_PIN, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(FAN3_GPIO_PORT, FAN3_PIN, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(FAN4_GPIO_PORT, FAN4_PIN, GPIO_PIN_RESET);
 
-    HAL_GPIO_WritePin(RE01_GPIO_PORT, RE01_PIN, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(RE02_GPIO_PORT, RE02_PIN, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(RE03_GPIO_PORT, RE03_PIN, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(RE04_GPIO_PORT, RE04_PIN, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(RE1_GPIO_PORT, RE1_PIN, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(RE2_GPIO_PORT, RE2_PIN, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(RE3_GPIO_PORT, RE3_PIN, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(RE4_GPIO_PORT, RE4_PIN, GPIO_PIN_RESET);
 
 //    HAL_GPIO_WritePin(IO485_01_GPIO_PORT, IO485_01_PIN, GPIO_PIN_RESET);
 //    HAL_GPIO_WritePin(IO485_02_GPIO_PORT, IO485_02_PIN, GPIO_PIN_RESET);
@@ -387,7 +390,68 @@ void Test_Led_RunningWater(void)
 
 }
 
+//void Turnled_ON(uint8_t led_no)
+//{
+//    switch(led_no)
+//    {
+//        case 1: HAL_GPIO_WritePin(LED1_BOARD_GPIO_PORT, LED1_BOARD_PIN, GPIO_PIN_SET); break;
+//        case 2: HAL_GPIO_WritePin(LED2_BOARD_GPIO_PORT, LED2_BOARD_PIN, GPIO_PIN_SET); break;
+//        case 3: HAL_GPIO_WritePin(LED3_BOARD_GPIO_PORT, LED3_BOARD_PIN, GPIO_PIN_SET); break;
+//        case 4: HAL_GPIO_WritePin(LED4_BOARD_GPIO_PORT, LED4_BOARD_PIN, GPIO_PIN_SET); break;
+//        case 5: HAL_GPIO_WritePin(LED5_BOARD_GPIO_PORT, LED5_BOARD_PIN, GPIO_PIN_SET); break;
+//        default: break;
+//    }
+//}
 
+//void Turnled_OFF(uint8_t led_no)
+//{
+//    switch(led_no)
+//    {
+//        case 1: HAL_GPIO_WritePin(LED1_BOARD_GPIO_PORT, LED1_BOARD_PIN, GPIO_PIN_RESET); break;
+//        case 2: HAL_GPIO_WritePin(LED2_BOARD_GPIO_PORT, LED2_BOARD_PIN, GPIO_PIN_RESET); break;
+//        case 3: HAL_GPIO_WritePin(LED3_BOARD_GPIO_PORT, LED3_BOARD_PIN, GPIO_PIN_RESET); break;
+//        case 4: HAL_GPIO_WritePin(LED4_BOARD_GPIO_PORT, LED4_BOARD_PIN, GPIO_PIN_RESET); break;
+//        case 5: HAL_GPIO_WritePin(LED5_BOARD_GPIO_PORT, LED5_BOARD_PIN, GPIO_PIN_RESET); break;
+//        default: break;
+//    }
+//}
+///**
+// * @brief ¶ÁÈ¡LEDÊä³ö×´Ì¬
+// * @param led_no 1~5
+// * @retval 1:ÁÁ  0:Ãð
+// */
+//uint8_t GetLedState(uint8_t led_no)
+//{
+//    GPIO_TypeDef *port = NULL;
+//    uint16_t pin = 0;
+
+//    switch(led_no)
+//    {
+//        case 1: port = LED1_BOARD_GPIO_PORT; pin = LED1_BOARD_PIN; break;
+//        case 2: port = LED2_BOARD_GPIO_PORT; pin = LED2_BOARD_PIN; break;
+//        case 3: port = LED3_BOARD_GPIO_PORT; pin = LED3_BOARD_PIN; break;
+//        case 4: port = LED4_BOARD_GPIO_PORT; pin = LED4_BOARD_PIN; break;
+//        case 5: port = LED5_BOARD_GPIO_PORT; pin = LED5_BOARD_PIN; break;
+//        default: return 0;
+//    }
+//    // ¶ÁÈ¡Êä³ö¼Ä´æÆ÷ODR
+//    if( (port->ODR & pin) != 0 )
+//    {
+//        return 1;
+//    }
+//    else
+//    {
+//        return 0;
+//    }
+//}
+//void turnOffAllLights(void)
+//{
+//    Turnled_OFF(1);
+//    Turnled_OFF(2);
+//    Turnled_OFF(3);
+//    Turnled_OFF(4);
+//    Turnled_OFF(5);
+//}
 
 
 // /**

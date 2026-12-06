@@ -402,11 +402,6 @@ uint16_t StopTime[8];//	//时间截止 0.1Ah
 
 
 
-typedef struct 
-{
-uint8_t A_Addr;// FE=所有从控板停止工作开始采样，同时主控变接收状态。
-uint8_t A_DataType;//数据类型 0=数据；1=参数；2=校正；
-}str_CommSlaveAskState;
 
 
 
@@ -535,8 +530,8 @@ uint8_t hard_board_HightActiveBitNum;//最高位在第几位
 uint8_t hard_board_nowActive;	//当前机器被激活板（1-4，4秒一次）或0（4秒中都是0）现在被激活哪个板，用了通讯询问下一组数据
 
 	
-uint8_t  HW_NeedWorkingState[8]; 	/*<需要运行的 0停止，1充 2 放   3维护   (排除暂停)4=串充；5=串放；6=暂停；7=继续/恢复*/
-uint8_t  HW_NowRealWorkingState[8];        /*<已经开始运行的 0停止，1充 2 放   3维护  (排除暂停) 4=串充；5=串放；6=暂停；7=继续/恢复*/
+uint8_t  HW_NeedWorkingState[BOARD_COUNT]; 	/*<需要运行的 0停止，1充 2 放   3维护   (排除暂停)4=串充；5=串放；6=暂停；7=继续/恢复*/
+uint8_t  HW_NowRealWorkingState[BOARD_COUNT];        /*<已经开始运行的 0停止，1充 2 放   3维护  (排除暂停) 4=串充；5=串放；6=暂停；7=继续/恢复*/
 
 uint8_t  HW_NeedAllWorkingState; 	
 uint8_t ReadyRunState;	/*< 1可以启动状态2通信超时0不可启动 */
@@ -678,23 +673,68 @@ char        sd_work_state[BOARD_COUNT][9];
 //*************************************************************************
 
 
+typedef struct 
+{
+uint8_t A_Addr;// FE=所有从控板停止工作开始采样，同时主控变接收状态。
+uint8_t A_DataType;//数据类型 0=数据；1=参数；2=校正；
+}str_CommSlaveAskState;
+
+
+
+typedef struct 
+{
+uint8_t Addr;//0XFE=广播地址；0X01、0X02……0X0C 共4个单元  4 
+uint8_t Effective;//B0:1=第一单元报文有效，0=无效；B1：1=第二单元报文有效，0=无效；B2：1=第三单元报文有效，0=无效；B3：1=第四报文有效，0=无效  5
+uint8_t Reserve1;//保留 6
+uint8_t Reserve2;//保留 7
+uint32_t SingleBattRun[4];// B1B0：第1支电池，00=停止；1=充电；2=放电；3=均衡：B3B2：第2支电池，00=停止；1=充电；2=放电；3=均衡； B5B4：第3支电池，00=停止；1=充电；2=放电；3=均衡：B7B6：第4支电池，00=停止；1=充电；2=放电；3=均衡；……；B17B16：第9支电池，00=停止；1=充电；2=放电；3=均衡：B19B18：第10支电池，00=停止；1=充电；2=放电；3=均衡；B21B20：第11支电池，00=停止；1=充电；2=放电；3=均衡；B23B22：第12支电池，00=停止；1=充电；2=放电；3=均衡；8
+uint8_t DifferentialVoltage[4]; //压差   24
+uint8_t Polarization[4]; // B7：1=极化 28
+uint8_t BattNum[4];//32   保留不用
+uint16_t Run[4];//7=断电恢复运行（断电再上电后继续运行）；8=仅传参数，命令无效（上电开始发送，平时不发）  36
+uint16_t StopParalleltChargeVol[4];//截止电压 mV  44
+uint16_t Cur[4];//电流 mA  52
+uint16_t TrickleCur[4];//涓电流 mA  60
+uint16_t HighAlarmParalleltChargeVol[4];//高压报警上限电压 mV  68
+uint16_t lowAlarmParalleltChargeVol[4];//低压报警上限电压 mV  76
+uint16_t StopCapacity[4];//容量截止 0.1Ah  84
+uint16_t StopTime[4];//时间截止 单位：分钟  92
+}str_SendSlaveDownloadState;
+
+
+
+typedef struct 
+{
+	uint8_t Addr;//01 02 03 04共4个单元
+	uint8_t Reserve; 	
+	uint16_t DisplaySampleCCurrent [12]; //mA， 显示充电电流，无符号    6
+uint16_t TrueSampleCCurrent [12]; //mA，B15：1校正，0不校正；B14：1=复位 真实充电电流，无符号    30
+uint16_t DisplaySampleDCurrent [12]; // mA，显示放电电流，无符号    54
+uint16_t TrueSampleDCurrent [12]; //mA，B15：1校正，0不校正；B14：1=复位 真实放电电流，无符号	78
+	uint16_t TrueVoltage[12];// //mV：B15：1校正，0不校正；B14：1=复位  102
+
+}str_SendSlaveSettingState;
 
 
 
 
+typedef struct 
+{
+	uint8_t Addr;//地址1~48   4
+	uint8_t WorkStatus;//0=停止；1=并充；2=并放；3=均衡；4=并充完成；5=并放完成；6=均衡完成；7=去极化；8=极化完成； 5
+	uint8_t RuningIntervalTime;//已运行（充电次数、放电数次、均衡数次）的次数间隔倒计时的时间  保留 6
+uint8_t RuningCount;//已运行（充电次数、放电数次、均衡数次）的次数  保留 7
+	uint16_t Vol;//mV   8
+int16_t Cur;//正=充电；负=放电，0.01A   10
+int16_t Cap;//容量Ah，正=充；负=放，0.1Ah   12
+int16_t Energy;//能量kwh，正=充；负=放，0.1kwh   14
+uint8_t ErrorType;//故障类型。0=正常；1=并充过压；2=并放欠压；3=电池断线；4=并充过流；5=并放过流； 6=电源板接收指令中断；7=通信中断；8=电流故障  16
+int8_t Temperature; //温度，正负18
+}str_GetSlaveBatState;
 
 
 
-
-
-
-
-
-
-
-
-
-
+//_____________________________________________
 
 #define MaxMaintainBatteryNum 24
 #define UnconnectBatteryVOL   50  /*< 未连接电池电压 50mv */
@@ -713,7 +753,8 @@ void Setboadnumfun(void);
 
 
 
-
+extern str_SendSlaveDownloadState	GV_SendSlaveDownloadState;
+extern str_SendSlaveDownloadState	GV_BigD_SendSlaveDownloadState;
 
 
 #endif /* __BASICMOTION_H */

@@ -59,57 +59,62 @@ extern uint16_t Array_WorkType_NowMessage_English[ETE_Size];
 
 
 
-void screendataswitch(uint8_t num,uint8_t** p_data){
-//SYSTEM_DEBUG_ARRAY_MESSAGE(*p_data,num,"   screen_ADDR =%x ",addr);
+void screendataswitch(uint8_t num,uint8_t** p_data,uint8_t Concise_num,uint8_t** p_Concise_p_data){
+//p_data已经被过滤前4个字节
 	//SYSTEM_DEBUG("Battery_SET_SumlimitValue p_data = %p",(uint8_t*)*p_data);
 		uint16_t	addr=((uint16_t)*(*p_data+0)<<8)|p_data[0][1];
+//	uint16_t num_t=num-2;
+
 	
+	SYSTEM_DEBUG_ARRAY_MESSAGE(*p_data,num,"   screen_get ADDR =%x %d",addr,num);
+	SYSTEM_DEBUG_ARRAY_MESSAGE(*p_Concise_p_data,Concise_num,"   screen_get Concise_ADDR =%x %d",addr,Concise_num);
+//	num-=5;
 switch(addr){
 
-	case EM_Button_Mode_Select:   MaintainState_Select(num,*p_data); break;
+	case EM_Button_Mode_Select:   MaintainState_Select(Concise_num,*p_Concise_p_data); break;
 
-	case EM_Button_RunState_Switch01:      RunState_Switch(num,*p_data,0); break;//运行
-		case EM_Button_RunState_Switch02:      RunState_Switch(num,*p_data,1); break;//运行
-		case EM_Button_RunState_Switch03:      RunState_Switch(num,*p_data,2); break;//运行
-		case EM_Button_RunState_Switch04:      RunState_Switch(num,*p_data,3); break;//运行
+	case EM_Button_RunState_Switch01:      RunState_Switch(Concise_num,*p_Concise_p_data,0); break;//运行
+		case EM_Button_RunState_Switch02:      RunState_Switch(Concise_num,*p_Concise_p_data,1); break;//运行
+		case EM_Button_RunState_Switch03:      RunState_Switch(Concise_num,*p_Concise_p_data,2); break;//运行
+		case EM_Button_RunState_Switch04:      RunState_Switch(Concise_num,*p_Concise_p_data,3); break;//运行
 	
 	
 	
-			case EM_Button_RunState_SwitchAll:      RunState_SwitchAll(num,*p_data); break;//运行
-  case EM_Address_Page_Select:   PageMainSelect(num,*p_data);    break;//主页面选择
+			case EM_Button_RunState_SwitchAll:      RunState_SwitchAll(Concise_num,*p_Concise_p_data); break;//运行
+  case EM_Address_Page_Select:   PageMainSelect(Concise_num,*p_Concise_p_data);    break;//过滤3个字节，主页面选择5AA5 06 83 1000 01 0002，中*p_data是1000 01 0002
 	
-  case EM_PageSettingConfirm:    PageSettingConfirm(num,*p_data);  break;	
+  case EM_PageSettingConfirm:    PageSettingConfirm(Concise_num,*p_Concise_p_data);  break;	
 	
-	case EM_PagePowerDown:    PagePowerDownConfirm(num,*p_data);  break;	
+	case EM_PagePowerDown:    PagePowerDownConfirm(Concise_num,*p_Concise_p_data);  break;	
 	
-	case EM_SaveSettingFrom: PageSettingSave(num,p_data); break;
+	case EM_SaveSettingFrom: PageSettingSave(Concise_num,p_Concise_p_data); break;
 	
 	
-	case EM_CapPageReturn:   PageCapPageReturn(num,*p_data);  break;	
-	case EM_PageSYSSettingConfirm:    PageSYSSettingConfirm(num,*p_data);  break;
+	case EM_CapPageReturn:   PageCapPageReturn(Concise_num,*p_Concise_p_data);  break;	
+	case EM_PageSYSSettingConfirm:    PageSYSSettingConfirm(Concise_num,*p_Concise_p_data);  break;
 
-	case EM_VolRectifyConfirm: VolRectifyConfirm(num,*p_data); break;
+	case EM_VolRectifyConfirm: VolRectifyConfirm(Concise_num,*p_Concise_p_data); break;
 	
 	
-	case EM_ActiveConfirm: MechineActiveConfirm(num,*p_data); break;
-	case EM_SEQUENCE_ENTERNEW_NUMBER:   MechineActiveSave(num,p_data);  break;
+	case EM_ActiveConfirm: MechineActiveConfirm(Concise_num,*p_Concise_p_data); break;
+	case EM_SEQUENCE_ENTERNEW_NUMBER:   MechineActiveSave(Concise_num,p_Concise_p_data);  break;
 	
 	
-	case EM_rectifyShowChargeCurrent01_01: VolRectifyHeadSave(num,p_data); break;
-	case EM_rectifyTrueVol01_01: VolRectifyTailSave(num,p_data); break;
+	case EM_rectifyShowChargeCurrent01_01: VolRectifyHeadSave(Concise_num,p_Concise_p_data); break;
+	case EM_rectifyTrueVol01_01: VolRectifyTailSave(Concise_num,p_Concise_p_data); break;
 	
-	case EM_rectifyShowChargeCurrent02_01: VolRectifyHeadSave(num,p_data); break;
-	case EM_rectifyTrueVol02_01: VolRectifyTailSave(num,p_data); break;
+	case EM_rectifyShowChargeCurrent02_01: VolRectifyHeadSave(Concise_num,p_Concise_p_data); break;
+	case EM_rectifyTrueVol02_01: VolRectifyTailSave(Concise_num,p_data); break;
 	
-	case EM_rectifyShowChargeCurrent03_01: VolRectifyHeadSave(num,p_data); break;
-	case EM_rectifyTrueVol03_01: VolRectifyTailSave(num,p_data); break;	
+	case EM_rectifyShowChargeCurrent03_01: VolRectifyHeadSave(Concise_num,p_Concise_p_data); break;
+	case EM_rectifyTrueVol03_01: VolRectifyTailSave(Concise_num,p_Concise_p_data); break;	
 	
-	case EM_rectifyShowChargeCurrent04_01: VolRectifyHeadSave(num,p_data); break;
-	case EM_rectifyTrueVol04_01: VolRectifyTailSave(num,p_data); break;
+	case EM_rectifyShowChargeCurrent04_01: VolRectifyHeadSave(Concise_num,p_Concise_p_data); break;
+	case EM_rectifyTrueVol04_01: VolRectifyTailSave(Concise_num,p_Concise_p_data); break;
 	
 
 	
-	case EM_SYS_SET_YEAR:    PageSysTimeSettingSave(num,p_data);  break;
+	case EM_SYS_SET_YEAR:    PageSysTimeSettingSave(Concise_num,p_Concise_p_data);  break;
 	
 	
 	case EM_Button_Language_Select: *(*p_data+1)==0?(GV_ScreenSetRunBoardState.Set_NowShowLanguage=0):(GV_ScreenSetRunBoardState.Set_NowShowLanguage=1); 
@@ -227,14 +232,14 @@ for(uint16_t i=0;i<4;i++){
 }
 	
 	//Setboadnumfun();//设置板数量
-	DW_SCREEN_write_cmd_print(EM_SaveSettingFrom,GV_ScreenSettingDataState.Set_Bat_SingleBattRun,EEPROM_SettingSaveDataCount/2,0);
+	DW_SCREEN_write_cmd_print(EM_SaveSettingFrom,GV_ScreenSettingDataState.Set_Bat_SingleBattRun,EEPROM_SettingSaveDataCount/2,1);
 	
-	void* frame=&GV_ScreenSettingDataState.Set_Bat_SingleBattRun;
-	
-	
-		SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t*)frame,EEPROM_SettingSaveDataCount," void--------   Usart_SendArray 82 write TO SCREEN =");
-	
-   frame=NULL;
+//	void* frame=&GV_ScreenSettingDataState.Set_Bat_SingleBattRun;
+//	
+//	
+//		SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t*)frame,EEPROM_SettingSaveDataCount," void--------   Usart_SendArray 82 write TO SCREEN =");
+//	
+//   frame=NULL;
 }
 
 

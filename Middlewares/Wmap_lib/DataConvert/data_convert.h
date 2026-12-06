@@ -48,7 +48,7 @@ char  AsciiToHex02(unsigned char * pAscii, unsigned char * pHex, int nLen);
 uint8_t  AsciiToHex03(uint8_t * pAscii, uint8_t* pHex, uint8_t nLen);
 
 
-
+void EndianSwap_VpChange32HL_common(uint32_t* pt);
 	
 
 

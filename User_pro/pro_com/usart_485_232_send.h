@@ -27,19 +27,21 @@
 #define COM_DW_WRITE_CMD  0X82
 #define COM_DW_READ_CMD 	0X83
 
-
+#define CTRL_CODE_SET          0x01               //设置+启动（停止）功能字
+#define CTRL_CODE_ASK          0x02               //询问数据功能字
+#define CTRL_CODE_rectify      0x03               //校正数据功能字
 
 #define huart_COM_DW_Handle huart_COM485_Handle
 
 #define Usart_DW_SendArray this_com485_Usart_Send
 
 
-
-void com_DW_write_cmd(uint16_t addr, uint16_t *buf, uint16_t size);
-void com_DW_write_cmd_print(uint16_t addr, uint16_t *buf, uint16_t size, uint16_t debugprint);
-//void DW_SCREEN_read_cmd(uint16_t addr, uint8_t num);
-void com_DW_read_cmd_print(uint16_t addr, uint8_t num, uint16_t debugprint);
-//void DW_DGUSI_SCREEN_write_Reg_cmd_print(uint8_t REGaddr, uint16_t REGADATA,  uint16_t debugprint);
+void com_uart485_write_cmd_print(uint8_t *data,uint16_t size, uint8_t cmd,uint8_t OverGetRX, uint16_t debugprint) ;
+//void com_DW_write_cmd(uint16_t addr, uint16_t *buf, uint16_t size);
+//void com_DW_write_cmd_print(uint16_t addr, uint16_t *buf, uint16_t size, uint16_t debugprint);
+////void DW_SCREEN_read_cmd(uint16_t addr, uint8_t num);
+//void com_DW_read_cmd_print(uint16_t addr, uint8_t num, uint16_t debugprint);
+////void DW_DGUSI_SCREEN_write_Reg_cmd_print(uint8_t REGaddr, uint16_t REGADATA,  uint16_t debugprint);
 
 
 

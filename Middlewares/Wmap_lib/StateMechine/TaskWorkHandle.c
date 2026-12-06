@@ -150,7 +150,7 @@ void Handle_QUEUE_USART_COMMON_GETBUFF_PRINT(void){//success
 #endif
 	
 #if (USE_COM06_COM485_FUN)	
-	Usart485CommonComTask(&COM06_com485Inst, NULL, 0);
+	UsartScreen485CommonComTask(&COM06_com485Inst, NULL, 0);
 #endif
 		
 	

@@ -6,6 +6,7 @@
 
 #include "./io/bsp_io_output.h"   
 #include "./sys/sysio.h"
+#include "./service/Workled.h"
 
 
 //前面板灯定义
@@ -40,7 +41,7 @@
 
 #define GetLed_STATE(X)         HAL_GPIO_ReadPin(LED##X##_BOARD_GPIO_PORT, LED##X##_BOARD_PIN)
 
-
+#define GetWrongLed_STATEAndled_ON  if(GetLed_STATE(5)!=1){TurnWrong_led_ON;}		
 
 
 #define FAN_ON(X)            	HAL_GPIO_WritePin(FAN##X##_GPIO_PORT, FAN##X##_PIN, GPIO_PIN_SET)
@@ -58,6 +59,9 @@
 
 
 
+
+
+//#define TM_SE_X_STATE(X)         TM_GPIO_GetOutputPinValue(TM_SE_##X##_PORT, TM_SE_##X##_PINS)
 
 
 

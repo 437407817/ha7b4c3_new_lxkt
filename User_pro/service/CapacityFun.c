@@ -35,7 +35,7 @@ for(uint8_t ici=0;ici<=GV_HardwareState.hard_board_count;ici++){
 	GV_ComuBoardState.screenBatVolComuState[ici].SC_SUMvol=GV_HardwareState.batterystate[ici].SumParallel_vol_Value;
 //	if(GV_ScreenSetRunBoardState.Set_NowShowPageNum==ici+1){
 	
-//	SCREEN_write_cmd(EM_CAPACITY_01_01+24*ici,GV_ComuBoardState.screenBatCapComuState[ici].SC_Energy,sizeof(str_ScreenBatCapComuState)/2);
+	DW_SCREEN_write_cmd_print(EM_CAPACITY_01_01+24*ici,GV_ComuBoardState.screenBatCapComuState[ici].SC_Energy,sizeof(str_ScreenBatCapComuState)/2,0);
 		
 //	}
 }

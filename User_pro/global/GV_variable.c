@@ -20,8 +20,13 @@
 //STR_GET_VOL_Data_t GV_get_vol_485_232_Bigdata;
 
 //STR_GET_VOL_Data_t_unpacked GV_get_vol_real_data;
+#include "./pro_com/usart_485_232_send.h"
 
 
+#include "./TaskFun.h"
+#include "./TaskSema.h"
+#include "./service/EepromFun.h"
+#include "./service/DisposeDataFun.h"
 
 //STR_SEND_RUN_DATA_t GV_send_run_state_data;
 
@@ -124,6 +129,17 @@ str_SrceenChipEncode_data	GV_ScreenChipEncode;
 
 
 
+//--------------------------
+
+str_SendSlaveDownloadState	GV_SendSlaveDownloadState;
+str_SendSlaveDownloadState	GV_BigD_SendSlaveDownloadState;
+
+
+
+
+
+
+
 
 
 extern uint16_t Array_WorkType_Stop[4];//待机中
@@ -173,12 +189,12 @@ GV_ComuBoardState.screenBatVolComuState[ica].SC_ErrorBattNo=0;
 		}
 
 	//然后再发送跳转页面数据
-//	GetBoardSettingEEpromData();
-//	CopyEEpromDatatoSettingData();
-		Setboadnumfun();//设置板数量
+	GetBoardSettingEEpromData();
+	CopyEEpromDatatoSettingData();
+		Setboadnumfun();//设置板数量 
 //		DisposeSaveSettingData();
 		GV_CommSendToSlaveBoardState.Effective=0X0F;
-//	CopySettingDataToSlaveBuff(EM_HW_LOSEPOWER_PARA);
+	CopySettingDataToSlaveBuff(EM_HW_LOSEPOWER_PARA);
 //	Setboadnumfun();
 		GV_SD_data.SD_launch_flag=0;
 		
@@ -197,7 +213,7 @@ GV_ComuBoardState.commu_finishwork_Old_FLAG=0;
 //	comu_Sendslave_Rundata();
 //		delay_ms(100);
 //	}
-//SendCommu485data();
+SendCommu485data();
 
 				DW_SCREEN_write_cmd_print(EM_Icon_Mode_Select_1,GV_ScreenSetRunBoardState.Set_ChargeStateSelect,8,0);
 			
@@ -294,16 +310,16 @@ uint8_t i;
 	GV_HardwareState.hard_board_nowActive =0;
 		GV_CommSlaveAskState.A_Addr=0xfd;
 		
-//		c485_write_cmd(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,1);
+		com_uart485_write_cmd_print(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,0,1);
 		
 		
-//	SuspendTaskHandler(&AskUploadDataovertimefun);
+	SuspendTaskHandler(&AskUploadDataovertimefun);
 		
 	}else{
 		GV_CommSlaveAskState.A_Addr=GV_HardwareState.hard_board_nowActive;
-		
+		com_uart485_write_cmd_print(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,0,1);
 //		c485_write_cmd(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,1);
-//	ResumeTaskHandler(&AskUploadDataovertimefun);//刷新计时
+	ResumeTaskHandler(&AskUploadDataovertimefun);//刷新计时
 	}
 	
 

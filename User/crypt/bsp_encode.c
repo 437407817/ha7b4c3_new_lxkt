@@ -47,11 +47,24 @@ extern str_SrceenChipEncode_data	GV_ScreenChipEncode;
 
 extern DS_time_ITEM_t  DS_time_ITEM;
 
-#define ChipUniqueID1   *(__IO uint32_t *)(0x1FFF7A10) // 低字节
-#define ChipUniqueID2   *(__IO uint32_t *)(0x1FFF7A14)
-#define ChipUniqueID3   *(__IO uint32_t *)(0x1FFF7A18) // 高字节
-#define ChipSumFlashSize   *(__IO uint16_t *)(0X1FFFF7E0) //flash大小
-
+//#define ChipUniqueID1   *(__IO uint32_t *)(0x1FFF7A10) // 低字节
+//#define ChipUniqueID2   *(__IO uint32_t *)(0x1FFF7A14)
+//#define ChipUniqueID3   *(__IO uint32_t *)(0x1FFF7A18) // 高字节
+//#define ChipSumFlashSize   *(__IO uint16_t *)(0X1FFFF7E0) //flash大小
+#if defined(STM32H743xx) || defined(STM32H7xx)
+  #define CHIP_UID_BASE_ADDR   (0x1FF1E800UL)
+  #define ChipUniqueID1      (*(__IO uint32_t *)(CHIP_UID_BASE_ADDR + 0x00UL)) /* 低32位 (UID[31:0]) */
+  #define ChipUniqueID2      (*(__IO uint32_t *)(CHIP_UID_BASE_ADDR + 0x04UL)) /* 中32位 (UID[63:32]) */
+  #define ChipUniqueID3      (*(__IO uint32_t *)(CHIP_UID_BASE_ADDR + 0x08UL)) /* 高32位 (UID[95:64]) */
+  #define ChipSumFlashSize   (*(__IO uint16_t *)(0x1FF1E880UL))                /* Flash容量 (KB) */
+#else
+  /* STM32F429 原地址 */
+  #define CHIP_UID_BASE_ADDR   (0x1FFF7A10UL)
+  #define ChipUniqueID1      (*(__IO uint32_t *)(CHIP_UID_BASE_ADDR + 0x00UL))
+  #define ChipUniqueID2      (*(__IO uint32_t *)(CHIP_UID_BASE_ADDR + 0x04UL))
+  #define ChipUniqueID3      (*(__IO uint32_t *)(CHIP_UID_BASE_ADDR + 0x08UL))
+  #define ChipSumFlashSize   (*(__IO uint16_t *)(0x1FFFF7E0UL))
+#endif
 
 #define STRUCT_SIZE 15
 //#define EEP_PageAddress_04	0x0240
@@ -65,6 +78,22 @@ void showChipID(void){
 		SYSTEM_INFO("\r\n=     SumFlashSize: %dK\r\n=",ChipSumFlashSize);
 
 }
+static void FillChipUniqueIdToBuf(uint8_t *pId1, uint8_t *pId2, uint8_t *pId3)
+{
+    const __IO uint8_t *uidByte = (const __IO uint8_t *)CHIP_UID_BASE_ADDR;
+
+    for (int i = 0; i < 4; i++)
+    {
+        pId1[i] = uidByte[0 + i];
+        pId2[i] = uidByte[4 + i];
+    }
+    for (int i = 0; i < 3; i++)
+    {
+        pId3[i] = uidByte[8 + i];
+    }
+}
+
+
 
 #define cryptsize 16
 
@@ -72,16 +101,18 @@ void saveEEpromChip(void) {
     // 初始化结构体成员（这里只是示例，你可以根据实际情况修改）
 	static int c=0;
 	c++;
-    for (int i = 0; i < 4; i++) {
-        GV_SaveEEpChipEncode.chipdata.ChipID1[i] = *((__IO uint8_t *)(0x1FFF7A10) + i);
-        GV_SaveEEpChipEncode.chipdata.ChipID2[i] = *((__IO uint8_t *)(0x1FFF7A14) + i);
-  
-    }
-		    for (int i = 0; i < 3; i++) {
+//    for (int i = 0; i < 4; i++) {
+//        GV_SaveEEpChipEncode.chipdata.ChipID1[i] = *((__IO uint8_t *)(0x1FFF7A10) + i);
+//        GV_SaveEEpChipEncode.chipdata.ChipID2[i] = *((__IO uint8_t *)(0x1FFF7A14) + i);
+//  
+//    }
+//		    for (int i = 0; i < 3; i++) {
 
-        GV_SaveEEpChipEncode.chipdata.ChipID3[i] = *((__IO uint8_t *)(0x1FFF7A18) + i);
-    }
-		
+//        GV_SaveEEpChipEncode.chipdata.ChipID3[i] = *((__IO uint8_t *)(0x1FFF7A18) + i);
+//    }
+		FillChipUniqueIdToBuf(GV_SaveEEpChipEncode.chipdata.ChipID1,
+                      GV_SaveEEpChipEncode.chipdata.ChipID2,
+                      GV_SaveEEpChipEncode.chipdata.ChipID3);
 		
 //		memcpy(GV_SaveEEpChipEncode.ChipID1, "ID01", 4);
 //    memcpy(GV_SaveEEpChipEncode.ChipID2, "ID02", 4);
@@ -207,16 +238,18 @@ uint8_t cmpflage=0;
 			size_t decrypted_olen = 0;
 		size_t encrypted_olen = 0;
 	c++;
-    for (int i = 0; i < 4; i++) {
-        GV_SaveEEpChipEncode.chipdata.ChipID1[i] = *((__IO uint8_t *)(0x1FFF7A10) + i);
-        GV_SaveEEpChipEncode.chipdata.ChipID2[i] = *((__IO uint8_t *)(0x1FFF7A14) + i);
- 
-    }
-		
-		    for (int i = 0; i < 3; i++) {
-        GV_SaveEEpChipEncode.chipdata.ChipID3[i] = *((__IO uint8_t *)(0x1FFF7A18) + i);
-    }
-
+//    for (int i = 0; i < 4; i++) {
+//        GV_SaveEEpChipEncode.chipdata.ChipID1[i] = *((__IO uint8_t *)(0x1FFF7A10) + i);
+//        GV_SaveEEpChipEncode.chipdata.ChipID2[i] = *((__IO uint8_t *)(0x1FFF7A14) + i);
+// 
+//    }
+//		
+//		    for (int i = 0; i < 3; i++) {
+//        GV_SaveEEpChipEncode.chipdata.ChipID3[i] = *((__IO uint8_t *)(0x1FFF7A18) + i);
+//    }
+FillChipUniqueIdToBuf(GV_SaveEEpChipEncode.chipdata.ChipID1,
+                      GV_SaveEEpChipEncode.chipdata.ChipID2,
+                      GV_SaveEEpChipEncode.chipdata.ChipID3);
     GV_SaveEEpChipEncode.chipdata.ChipisActive = 0;
     GV_SaveEEpChipEncode.chipdata.overtime_day = 1;
     GV_SaveEEpChipEncode.chipdata.overtime_month = 1;
@@ -411,16 +444,18 @@ uint8_t cmpflage=0;
 			size_t decrypted_olen = 0;
 		size_t encrypted_olen = 0;
 	c++;
-    for (int i = 0; i < 4; i++) {
-        GV_SaveEEpChipEncode.chipdata.ChipID1[i] = *((__IO uint8_t *)(0x1FFF7A10) + i);
-        GV_SaveEEpChipEncode.chipdata.ChipID2[i] = *((__IO uint8_t *)(0x1FFF7A14) + i);
- 
-    }
-		
-		    for (int i = 0; i < 3; i++) {
-        GV_SaveEEpChipEncode.chipdata.ChipID3[i] = *((__IO uint8_t *)(0x1FFF7A18) + i);
-    }
-
+//    for (int i = 0; i < 4; i++) {
+//        GV_SaveEEpChipEncode.chipdata.ChipID1[i] = *((__IO uint8_t *)(0x1FFF7A10) + i);
+//        GV_SaveEEpChipEncode.chipdata.ChipID2[i] = *((__IO uint8_t *)(0x1FFF7A14) + i);
+// 
+//    }
+//		
+//		    for (int i = 0; i < 3; i++) {
+//        GV_SaveEEpChipEncode.chipdata.ChipID3[i] = *((__IO uint8_t *)(0x1FFF7A18) + i);
+//    }
+FillChipUniqueIdToBuf(GV_SaveEEpChipEncode.chipdata.ChipID1,
+                      GV_SaveEEpChipEncode.chipdata.ChipID2,
+                      GV_SaveEEpChipEncode.chipdata.ChipID3);
     GV_SaveEEpChipEncode.chipdata.ChipisActive = 0;
     GV_SaveEEpChipEncode.chipdata.overtime_day = DS1302_data.sys_DS_day;
     GV_SaveEEpChipEncode.chipdata.overtime_month = DS1302_data.sys_DS_month;

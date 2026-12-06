@@ -109,7 +109,26 @@ void EndianSwap_VpChange64HL_common(uint64_t* pt)
           ((uint64_t)b7 <<  0);   // 原第1字节 → 第8字节
 }
 
+/**
+ * @brief 32位数据字节反转  0x12345678 <-> 0x78563412
+ */
+void EndianSwap_VpChange32HL_common(uint32_t* pt)
+{
+    if (pt == NULL)
+    {
+        return;
+    }
+    uint32_t value = *pt;
+    uint8_t b0 = (value >>  0) & 0xFF;
+    uint8_t b1 = (value >>  8) & 0xFF;
+    uint8_t b2 = (value >> 16) & 0xFF;
+    uint8_t b3 = (value >> 24) & 0xFF;
 
+    *pt = ((uint32_t)b0 << 24) |
+          ((uint32_t)b1 << 16) |
+          ((uint32_t)b2 <<  8) |
+          ((uint32_t)b3 <<  0);
+}
 
 
 void StructCopyAndVpReserve(uint8_t *aim_struct,uint8_t *origin_struct,uint8_t stuct_size,uint16_t *aim_struct_fromChange,uint8_t count){

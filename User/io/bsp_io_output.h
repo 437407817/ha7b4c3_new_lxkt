@@ -28,96 +28,118 @@
 
 
 //R 红色灯
-#define LED01_BOARD_PIN                  GPIO_PIN_13                 
-#define LED01_BOARD_GPIO_PORT            GPIOG                      
-#define LED01_BOARD_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOG_CLK_ENABLE()
+#define LED1_BOARD_PIN                  GPIO_PIN_13                 
+#define LED1_BOARD_GPIO_PORT            GPIOG                      
+#define LED1_BOARD_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOG_CLK_ENABLE()
 
 //G 绿色灯
-#define LED02_BOARD_PIN                  GPIO_PIN_12                 
-#define LED02_BOARD_GPIO_PORT            GPIOG                      
-#define LED02_BOARD_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOG_CLK_ENABLE()
+#define LED2_BOARD_PIN                  GPIO_PIN_12                 
+#define LED2_BOARD_GPIO_PORT            GPIOG                      
+#define LED2_BOARD_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOG_CLK_ENABLE()
 
 //B 蓝色灯
-#define LED03_BOARD_PIN                  GPIO_PIN_11                 
-#define LED03_BOARD_GPIO_PORT            GPIOG                       
-#define LED03_BOARD_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOG_CLK_ENABLE()
+#define LED3_BOARD_PIN                  GPIO_PIN_11                 
+#define LED3_BOARD_GPIO_PORT            GPIOG                       
+#define LED3_BOARD_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOG_CLK_ENABLE()
 
 //小指示灯
-#define LED04_BOARD_PIN                  GPIO_PIN_10                 
-#define LED04_BOARD_GPIO_PORT            GPIOG                       
-#define LED04_BOARD_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOG_CLK_ENABLE()
+#define LED4_BOARD_PIN                  GPIO_PIN_10                 
+#define LED4_BOARD_GPIO_PORT            GPIOG                       
+#define LED4_BOARD_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOG_CLK_ENABLE()
 
 //小指示灯
-#define LED05_BOARD_PIN                  GPIO_PIN_9                 
-#define LED05_BOARD_GPIO_PORT            GPIOG                       
-#define LED05_BOARD_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOG_CLK_ENABLE()
+#define LED5_BOARD_PIN                  GPIO_PIN_9                 
+#define LED5_BOARD_GPIO_PORT            GPIOG                       
+#define LED5_BOARD_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOG_CLK_ENABLE()
 
 
 
 //代码里宏定义示例
-#define FAN01_PIN        						GPIO_PIN_15
-#define FAN01_GPIO_PORT  						GPIOE
-#define FAN01_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOE_CLK_ENABLE()
+#define FAN1_PIN        						GPIO_PIN_15
+#define FAN1_GPIO_PORT  						GPIOE
+#define FAN1_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOE_CLK_ENABLE()
 
-#define FAN02_PIN        						GPIO_PIN_10
-#define FAN02_GPIO_PORT  						GPIOB
-#define FAN02_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOB_CLK_ENABLE()
+#define FAN2_PIN        						GPIO_PIN_10
+#define FAN2_GPIO_PORT  						GPIOB
+#define FAN2_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOB_CLK_ENABLE()
 
-#define FAN03_PIN        						GPIO_PIN_11
-#define FAN03_GPIO_PORT  						GPIOB
-#define FAN03_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOB_CLK_ENABLE()
+#define FAN3_PIN        						GPIO_PIN_11
+#define FAN3_GPIO_PORT  						GPIOB
+#define FAN3_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOB_CLK_ENABLE()
 
-#define FAN04_PIN        						GPIO_PIN_6
-#define FAN04_GPIO_PORT  						GPIOH
-#define FAN04_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOH_CLK_ENABLE()
-
-
-
-#define RE01_PIN        						GPIO_PIN_2
-#define RE01_GPIO_PORT  						GPIOI
-#define RE01_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOI_CLK_ENABLE()
-
-#define RE02_PIN        						GPIO_PIN_1
-#define RE02_GPIO_PORT  						GPIOI
-#define RE02_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOD_CLK_ENABLE()
-
-#define RE03_PIN        						GPIO_PIN_0
-#define RE03_GPIO_PORT  						GPIOI
-#define RE03_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOI_CLK_ENABLE()
-
-#define RE04_PIN        						GPIO_PIN_15
-#define RE04_GPIO_PORT  						GPIOH
-#define RE04_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOH_CLK_ENABLE()
+#define FAN4_PIN        						GPIO_PIN_6
+#define FAN4_GPIO_PORT  						GPIOH
+#define FAN4_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOH_CLK_ENABLE()
 
 
-#define IO485_01_PIN        						GPIO_PIN_9
-#define IO485_01_GPIO_PORT  						GPIOB
-#define IO485_01_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOB_CLK_ENABLE()
+//#define TurnFan1_ON()    do{HAL_GPIO_WritePin(FAN1_GPIO_PORT, FAN1_PIN, GPIO_PIN_SET);}while(0)
+//#define TurnFan1_OFF()   do{HAL_GPIO_WritePin(FAN1_GPIO_PORT, FAN1_PIN, GPIO_PIN_RESET);}while(0)
 
+//#define TurnFan2_ON()    do{HAL_GPIO_WritePin(FAN2_GPIO_PORT, FAN2_PIN, GPIO_PIN_SET);}while(0)
+//#define TurnFan2_OFF()   do{HAL_GPIO_WritePin(FAN2_GPIO_PORT, FAN2_PIN, GPIO_PIN_RESET);}while(0)
 
+//#define TurnFan3_ON()    do{HAL_GPIO_WritePin(FAN3_GPIO_PORT, FAN3_PIN, GPIO_PIN_SET);}while(0)
+//#define TurnFan3_OFF()   do{HAL_GPIO_WritePin(FAN3_GPIO_PORT, FAN3_PIN, GPIO_PIN_RESET);}while(0)
 
+//#define TurnFan4_ON()    do{HAL_GPIO_WritePin(FAN4_GPIO_PORT, FAN4_PIN, GPIO_PIN_SET);}while(0)
+//#define TurnFan4_OFF()   do{HAL_GPIO_WritePin(FAN4_GPIO_PORT, FAN4_PIN, GPIO_PIN_RESET);}while(0)
 
-#define IO485_02_PIN        						GPIO_PIN_5
-#define IO485_02_GPIO_PORT  						GPIOI
-#define IO485_02_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOI_CLK_ENABLE()
+//#define TurnFan_ON		TurnFan1_ON();TurnFan2_ON();TurnFan3_ON();TurnFan4_ON()
+//#define TurnFan_OFF		TurnFan1_OFF();TurnFan2_OFF();TurnFan3_OFF();TurnFan4_OFF()
 
 
 
 
 
-#define IO485_03_PIN        						GPIO_PIN_4
-#define IO485_03_GPIO_PORT  						GPIOI
-#define IO485_03_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOI_CLK_ENABLE()
 
 
-#define IO485_04_PIN        						GPIO_PIN_6
-#define IO485_04_GPIO_PORT  						GPIOI
-#define IO485_04_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOI_CLK_ENABLE()
 
 
-#define IO485_05_PIN        						GPIO_PIN_15
-#define IO485_05_GPIO_PORT  						GPIOG
-#define IO485_05_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOG_CLK_ENABLE()
+#define RE1_PIN        						GPIO_PIN_2
+#define RE1_GPIO_PORT  						GPIOI
+#define RE1_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOI_CLK_ENABLE()
+
+#define RE2_PIN        						GPIO_PIN_1
+#define RE2_GPIO_PORT  						GPIOI
+#define RE2_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOD_CLK_ENABLE()
+
+#define RE3_PIN        						GPIO_PIN_0
+#define RE3_GPIO_PORT  						GPIOI
+#define RE3_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOI_CLK_ENABLE()
+
+#define RE4_PIN        						GPIO_PIN_15
+#define RE4_GPIO_PORT  						GPIOH
+#define RE4_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOH_CLK_ENABLE()
+
+
+#define IO485_1_PIN        						GPIO_PIN_9
+#define IO485_1_GPIO_PORT  						GPIOB
+#define IO485_1_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOB_CLK_ENABLE()
+
+
+
+
+#define IO485_2_PIN        						GPIO_PIN_5
+#define IO485_2_GPIO_PORT  						GPIOI
+#define IO485_2_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOI_CLK_ENABLE()
+
+
+
+
+
+#define IO485_3_PIN        						GPIO_PIN_4
+#define IO485_3_GPIO_PORT  						GPIOI
+#define IO485_3_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOI_CLK_ENABLE()
+
+
+#define IO485_4_PIN        						GPIO_PIN_6
+#define IO485_4_GPIO_PORT  						GPIOI
+#define IO485_4_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOI_CLK_ENABLE()
+
+
+#define IO485_5_PIN        						GPIO_PIN_15
+#define IO485_5_GPIO_PORT  						GPIOG
+#define IO485_5_GPIO_CLK_ENABLE()    __HAL_RCC_GPIOG_CLK_ENABLE()
 
 
 
@@ -169,7 +191,24 @@
 #define LED4_ON			HAL_GPIO_WritePin(LED4_GPIO_PORT, LED4_PIN, GPIO_PIN_RESET)
 
 
+
+
+
+
+//void Turnled_ON(uint8_t led_no);
+//void Turnled_OFF(uint8_t led_no);
+//void turnOffAllLights(void);
+
+//uint8_t GetLedState(uint8_t led_no);
+
+
+
+
+
 /* 基本混色，后面高级用法使用PWM可混出全彩颜色,且效果更好 */
+//#define Turnled_OFF(X)   TM_SE_X_OFF(X) 
+//#define Turnled_ON(X)   TM_SE_X_ON(X) 
+
 
 
 

@@ -1,19 +1,22 @@
 #include "./communication/Comu485DataFun.h"
 
-#include "./communication/Comu485.h"
+//#include "./communication/Comu485.h"
 
-#include "./converter/data_convert.h"
-#include "./GV_variable.h" 
-#include "./controller/TaskFun.h"
-#include "./defines.h"
+#include "./DataConvert/data_convert.h"
+#include "./global/GV_variable.h" 
+#include "./global/GV_enum.h"
+#include "./TaskFun_Outer.h"
+#include "./TaskFun.h"
+//#include "./defines.h"
 #include "./sys/sysio.h"
-#include "./communication/Comu485Dis.h"
+//#include "./communication/Comu485Dis.h"
 #include "./service/DisposeDataFun.h"
-#include "./Converter/data_find.h"
-#include "./defines.h"
+#include "./DataConvert/data_find.h"
+//#include "./defines.h"
 
+#include "./pro_com/usart_485_232_send.h"
 
-
+#include "stm32_FH_xxx.h"
 
 //extern str_CommSlaveUpdloadState GV_CommSlaveUpdloadState[BOARD_COUNT];
 extern str_ComuBoardState GV_ComuBoardState;
@@ -102,13 +105,13 @@ SYSTEM_DEBUG("\n 4s  ask get err    %d   %d \n",GV_CommSlaveAskState.A_Addr,GV_H
 if((GV_CommSlaveAskState.A_Addr<=GV_HardwareState.hard_board_count)&&(GV_CommSlaveAskState.A_Addr<=GV_HardwareState.hard_board_HightActiveBitNum)){
 	
 //	SYSTEM_DEBUG("\n co next %d ",GV_CommSlaveAskState.A_Addr );
-c485_write_cmd(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,1);
+com_uart485_write_cmd_print(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,0,1);
 	ResumeTaskHandler(&AskUploadDataovertimefun);
 }else{
 //	SYSTEM_DEBUG("\n co over \n");
 GV_HardwareState.hard_board_nowActive=0;
 GV_CommSlaveAskState.A_Addr=0xfd;
-c485_write_cmd(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,1);
+com_uart485_write_cmd_print(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,0,1);
 	SuspendTaskHandler(&AskUploadDataovertimefun);
 }
 
@@ -157,7 +160,7 @@ GV_CommSlaveAskState.A_Addr=GV_HardwareState.hard_board_nowActive;
 GV_CommSlaveAskState.A_DataType=0x00;
 
 //SYSTEM_DEBUG(" ==s485_SendSlaveAskdataAfter50MS   2");
-c485_write_cmd_print(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,1,EM_NotPrint);
+com_uart485_write_cmd_print(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,1,EM_NotPrint);
 
 }
 

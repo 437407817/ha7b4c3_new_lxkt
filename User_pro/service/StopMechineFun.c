@@ -7,7 +7,7 @@
 
 #include "./controller/DisStateFun.h"
 //#include "./controller/StateFun.h"
-
+#include "./TaskFun.h"
 #include "./screen/ScreenDataDis.h"
 #include "./controller/DisStateFun.h"
 #include "./global/GV_enum.h" 
@@ -27,6 +27,11 @@
 //extern str_BatterySetCalibration GV_BatterySetCalibration;
 //extern str_ComuBoardState GV_ComuBoardState;
 #include <string.h>
+#include "./controller/TaskSingleWork.h"
+#include "./screen/DW_com_send.h"
+
+
+
 extern str_ScreenSetRunState GV_ScreenSetRunBoardState;
 //extern str_CommSendToSlaveBoardState GV_CommSendToSlaveBoardState;
 extern str_HardwareState GV_HardwareState; 
@@ -54,18 +59,18 @@ void StopBoardFunByBoardId(uint8_t launchboardnum,uint8_t ifsend){
 			Set_NeedfinishWorkBit_StateFun(launchboardnum);
 			ChangeNboardTo_stopORstart_IconState(launchboardnum,0);
 			LedClose_ByBoardidFun(launchboardnum);
-//	SYSTEM_getAllLightsStateCounters();
+	SYSTEM_getAllLightsStateCounters();
 	
 			// 遍历Set_ChargeStateSelect数组的前4个元素
 			if(AutoChangeOneStartIconFun()==0){
 		disable_pwr();
 //				Set_NeedfinishWorkBit_AllBoard_StateFun();
 				GV_ScreenSetRunBoardState.Set_NowRunState=EM_RunState_Stop;
-//			TurnFan_OFF;
+			TurnFan_OFF;
 				SD_STOP_FunOuter();
-//	SetTaskHandlerTimeRloadAndChangeState(&Handle_SendVolDataToScreenAndAskSlave,ASK_SLAVE_NOTWORK_DUTY_TIME,1);
+	SetTaskHandlerTimeRloadAndChangeState(&Handle_SendVolDataToScreenAndAskSlave,ASK_SLAVE_NOTWORK_DUTY_TIME,1);
 //				
-//		SuspendTaskHandler(Handle_CheckStop_ALLBoard_FinishWork);
+		SuspendTaskHandler(Handle_CheckStop_ALLBoard_FinishWork);
 //				
 memcpy(&Array_WorkType_NowMessage,&Array_WorkType_Stop,4*2);
 memcpy(&Array_WorkType_NowMessage_English,&Array_WorkType_Stop_English,ETE_Size*2);
@@ -79,9 +84,9 @@ memcpy(&Array_WorkType_NowMessage_English,&Array_WorkType_Stop_English,ETE_Size*
 //变为停止状态下的图标//0-停止运行后状态下图标 1-启动运行后下的图标
 void ChangeNboardTo_stopORstart_IconState(uint8_t launchboardnum,uint16_t stopORstart){
 uint16_t tmpdata=stopORstart;
-//		SCREEN_write_cmd(EM_Icon_RunState_START01+(launchboardnum),&tmpdata,1);
-//		SCREEN_write_cmd(EM_ButtonIcon_Mode_Select_1+(launchboardnum),&tmpdata,1);	
-//		SCREEN_write_cmd(EM_Button_RunState_Switch01+(launchboardnum),&tmpdata,1);	
+		DW_SCREEN_write_cmd_print(EM_Icon_RunState_START01+(launchboardnum),&tmpdata,1,0);
+		DW_SCREEN_write_cmd_print(EM_ButtonIcon_Mode_Select_1+(launchboardnum),&tmpdata,1,0);	
+		DW_SCREEN_write_cmd_print(EM_Button_RunState_Switch01+(launchboardnum),&tmpdata,1,0);	
 
 }
 
@@ -137,13 +142,13 @@ void LedClose_ByBoardidFun(uint8_t boardid){
 	case EM_SC_CONSTANTCURRENT_CHARGE:
 		
 //		TurnParrelCharge_led_ON;
-	 Turnled_OFF(01); break;
+	 Turnled_OFF(1); break;
 
 	case EM_SC_CONSTANTCURRENT_DISCHARGE:	
-		Turnled_OFF(02); break;
+		Turnled_OFF(2); break;
 
 	case EM_SC_CONSTANTCURRENT_BALANCE:	
-		Turnled_OFF(03); break;
+		Turnled_OFF(3); break;
      break;	
 		
 	default:

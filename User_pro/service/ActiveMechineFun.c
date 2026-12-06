@@ -9,6 +9,7 @@
 //#include "./controller/StateFun.h"
 
 #include "./crypt/bsp_encode.h"
+#include "./screen/DW_com_send.h"
 
 
 #include "./screen/ScreenDataDis.h"
@@ -46,7 +47,7 @@ uint16_t ActiveMechineFailure(void){
 			GV_ScreenCommu.ScreenData =Array_Page_Active_English;
 			}
 		GV_ScreenCommu.ScreenDataSize=2;
-//		SCREEN_write_cmd(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize);//ÇÐ»»Ò³Ãæ12
+		DW_SCREEN_write_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize,0);//ÇÐ»»Ò³Ãæ12
 			return 1;
 			
 			}

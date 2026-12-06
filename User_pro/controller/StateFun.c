@@ -5,7 +5,7 @@
 #include "./global/GV_variable.h" 
 //#include "./screen/Screen.h"
 //#include "./defines.h"
-
+#include "./project_API/hardware_interface_api.h"   
 //#include "./screen/ScreenDS1302.h"
 //#include "./converter/data_convert.h"
 #include <stdlib.h>
@@ -15,6 +15,9 @@
 #include "./controller/DisStateFun.h"
 //#include "./screen/ScreenDataDis.h"
 #include "./DataConvert/data_convert.h"
+#include "./service/StopMechineFun.h"
+#include "./TaskFun.h"
+#include "./TaskSema.h"
 //#include "./service/EepromFun.h"
 //#include "./controller/DisStateFun.h"
 //#include "./communication/Comu485Dis.h"
@@ -23,6 +26,7 @@
 //#include "./controller/TaskSingleWork.h"
 #include "./service/EepromFun.h"
 #include "./crypt/bsp_encode.h"
+#include "./service/StartMechineFun.h"
 //#include "./usart/bsp_usart_sd.h"
 //#include "./communication/SD_485Dis.h"
 //#include "./usart/bsp_485_usart.h" 
@@ -34,7 +38,12 @@
 //#include "./crypt/bsp_encode.h"
 #include "./power/bsp_power.h"
 #include "./service/DisposeDataFun.h"
+#include "./communication/SD_485DataFun.h"
 
+#include "./service/StandbyMechineFun.h"
+#include "./service/Workled.h"
+#include "./controller/TaskSingleWork.h"
+#include "./service/SlaveSend.h"
 //#include "./service/StopMechineFun.h"
 //#include "./service/ActiveMechineFun.h"
 //#include "./service/StandbyMechineFun.h"
@@ -42,7 +51,8 @@
 //#include "./io/IN_io/bsp_gpio_in.h"
 #include "./screen/DW_com_send.h"
 #include "./screen/ScreenDataDis.h"
-
+#include "./service/MiddleTransferFun.h"
+#include "./service/ActiveMechineFun.h"
 extern str_ScreenSettingDataState GV_ScreenSettingDataState;
 
 extern str_ScreenSetRunState GV_ScreenSetRunBoardState;
@@ -159,7 +169,7 @@ if(GV_ScreenSetRunBoardState.Set_ChargeStateSelect[i]>EM_SC_CONSTANTCURRENT_BALA
 	RunWorkMode_ChangeIn( i);
 //SYSTEM_DEBUG("\n SCREEN  %d  ICON IS  %d \n",i,GV_ScreenSetRunBoardState.Set_ChargeStateSelect[i]);
 //SCREEN_write_cmd_print(EM_Icon_Mode_Select_1+i,&GV_ScreenSetRunBoardState.Set_ChargeStateSelect[i],1,0);//ÐÞ¸ÄÆÁÄ»µÄÄ£Ê½Í¼±ê
-DW_SCREEN_write_cmd_print(EM_Icon_Mode_Select_1+i,&GV_ScreenSetRunBoardState.Set_ChargeStateSelect[i],1,0);//ÐÞ¸ÄÆÁÄ»µÄÄ£Ê½Í¼±ê
+DW_SCREEN_write_cmd_print(EM_Icon_Mode_Select_1+i,&GV_ScreenSetRunBoardState.Set_ChargeStateSelect[i],1,1);//ÐÞ¸ÄÆÁÄ»µÄÄ£Ê½Í¼±ê
 //SYSTEM_DEBUG("\n SCREEN  %d  ICON IS  0X%X \n",GV_ScreenSetRunBoardState.Set_ChargeStateSelect[i],EM_Icon_Mode_Select_1+i);
 }
 }
@@ -203,33 +213,33 @@ if((*(p_data+1))==0x00F1){//°´Æô¶¯°´Å¥
 			
 
 			
-//			if(ActiveMechineFailure()==1){
-//			return;
-//			
-//			}
+			if(ActiveMechineFailure()==1){
+			return;
+			
+			}
 			
 			
 		
 		GV_ScreenSetRunBoardState.Set_NowSingleRunState[launchboardnum]=EM_RunState_Run;
 		
 			MaintainStateRun_Start(launchboardnum);
-//			LedOpen_ByBoardidFun(launchboardnum);
-//			Set_NeedfinishWorkBit_StateFun(launchboardnum);
-//			launch_Machine_PowerDownUpdatetmpdata();
-//		  
-//			ChangeNboardTo_stopORstart_IconState(launchboardnum,1);//¸Ä±äµ¥°åÍ¼±ê
-//			AutoChangeOneStartIconFun();//¸Ä±äÒ»¼üÆô¶¯°åÍ¼±ê
-//			
-//			SD_BeginSave_Fun();
-//			
-//			
-//			SYSTEM_getAllLightsStateCounters();
+			LedOpen_ByBoardidFun(launchboardnum);
+			Set_NeedfinishWorkBit_StateFun(launchboardnum);
+			launch_Machine_PowerDownUpdatetmpdata();
+		  
+			ChangeNboardTo_stopORstart_IconState(launchboardnum,1);//¸Ä±äµ¥°åÍ¼±ê
+			AutoChangeOneStartIconFun();//¸Ä±äÒ»¼üÆô¶¯°åÍ¼±ê
+			
+			SD_BeginSave_Fun();
+			
+			
+			SYSTEM_getAllLightsStateCounters();
 			SYSTEM_INFO("\n RunState = Run   1 state\n");
 			
 		}else if(GV_ScreenSetRunBoardState.Set_NowSingleRunState[launchboardnum]==EM_RunState_Run){
 		//Í£Ö¹
 
-//			StopBoardFunByBoardId(launchboardnum,EM_Send);
+			StopBoardFunByBoardId(launchboardnum,EM_Send);
 			
 			
 			
@@ -293,25 +303,25 @@ if((*(p_data+1))==0x00F1){//°´Æô¶¯°´Å¥
 		}		
 		
 		
-//					if(ActiveMechineFailure()==1){
-//			      return;
-//			     }
+					if(ActiveMechineFailure()==1){
+			      return;
+			     }
 					
 		  
 			MaintainStateRun_Start(15);
-//					LedOpen_All_ByBoardidFun(); 
-//					 
-//			Set_NeedfinishWorkBit_AllBoard_StateFun();
-//					 launch_Machine_PowerDownUpdatetmpdata();
-//					 
-//			ChangeNboardTo_stopORstart_ALL_IconState(EM_RunState_Run);
-//			AutoChangeOneStartIconFun();//¸Ä±äÒ»¼üÆô¶¯°åÍ¼±ê
+					LedOpen_All_ByBoardidFun(); 
+					 
+			Set_NeedfinishWorkBit_AllBoard_StateFun();
+					 launch_Machine_PowerDownUpdatetmpdata();
+					 
+			ChangeNboardTo_stopORstart_ALL_IconState(EM_RunState_Run);
+			AutoChangeOneStartIconFun();//¸Ä±äÒ»¼üÆô¶¯°åÍ¼±ê
 
-//			
+			
 
-//			
-//			SD_BeginSave_Fun();
-//					 SYSTEM_getAllLightsStateCounters();
+			
+			SD_BeginSave_Fun();
+					 SYSTEM_getAllLightsStateCounters();
 //			SYSTEM_DEBUG("\n RunState = Run   1 state\n");
 			
 		}else if(GV_ScreenSetRunBoardState.Set_NowRunState==EM_RunState_Run){
@@ -320,16 +330,16 @@ if((*(p_data+1))==0x00F1){//°´Æô¶¯°´Å¥
 			
 		
 			MaintainStateRun_AllBoard_Stop(EM_Send);
-//				LedClose_All_ByBoardidFun();
-//			Set_NeedfinishWorkBit_AllBoard_StateFun();
-//			
-//			ChangeOneClickCloseIconAndNboardIcon();
-//			SetTaskHandlerTimeRloadAndChangeState(&Handle_SendVolDataToScreenAndAskSlave,ASK_SLAVE_NOTWORK_DUTY_TIME,1);
-//			SuspendTaskHandler(Handle_CheckStop_ALLBoard_FinishWork);
-//			TurnWork_led_OFF;
-//			TurnFan_OFF;
-//SD_STOP_FunOuter();
-//			SYSTEM_getAllLightsStateCounters();
+				LedClose_All_ByBoardidFun();
+			Set_NeedfinishWorkBit_AllBoard_StateFun();
+			
+			ChangeOneClickCloseIconAndNboardIcon();
+			SetTaskHandlerTimeRloadAndChangeState(&Handle_SendVolDataToScreenAndAskSlave,ASK_SLAVE_NOTWORK_DUTY_TIME,1);
+			SuspendTaskHandler(Handle_CheckStop_ALLBoard_FinishWork);
+			TurnWork_led_OFF;
+			TurnFan_OFF;
+SD_STOP_FunOuter();
+			SYSTEM_getAllLightsStateCounters();
 			
 //SCREEN_write_cmd(EM_Icon_RunState_SwitchAll,&tmpdata,1);	
 
@@ -507,7 +517,7 @@ if((*p_data==0x00)&&(*(p_data+1)==0x04)){//ÈÝÁ¿Ò³
 
 GV_ScreenSetRunBoardState.Set_NowShowPageRegionNum=4;
 
-//ResumeTaskHandler(&Handle_SendCapacityDataToScreen);
+ResumeTaskHandler(&Handle_SendCapacityDataToScreen);
 	
 
 
@@ -771,7 +781,7 @@ SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t *)GV_ScreenSetRunBoardState.Set_ChargeStateS
 
 
 //	DisposeSaveSettingData();
-//	CopySettingDataToSlaveBuff(EM_HW_LOSEPOWER_PARA);
+	CopySettingDataToSlaveBuff(EM_HW_LOSEPOWER_PARA);
 	
 	///======================
 	
@@ -786,12 +796,12 @@ SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t *)GV_ScreenSetRunBoardState.Set_ChargeStateS
 //	comu_Sendslave_Rundata();
 //		delay_ms(200);
 //	}
-//SendCommu485data();
+SendCommu485data();
 	SYSTEM_DEBUG("\n **********here ");
 	//extern str_EEpromSettingState TMP_EEpromSettingState;
 	
-//	StartWork_ClearBuffDataInit();
-//	clearScreenDataVol();
+	StartWork_ClearBuffDataInit();
+	clearScreenDataVol();
 	 //memcpy(&GV_EEprom,*p_data,num);
 //Delay(100);
 //SYSTEM_DEBUG("Battery_SET_SumlimitValue = %d",(uint16_t)GV_EEprom.Battery_SET_SumlimitValue);
@@ -874,7 +884,7 @@ SYSTEM_INFO("\n *********PageCapPageReturn *********\n");
 
 if((*p_data==0x00)&&(*(p_data+1)==0x00)){
 
-//SuspendTaskHandler(&Handle_SendCapacityDataToScreen);
+SuspendTaskHandler(&Handle_SendCapacityDataToScreen);
 
 }
 
@@ -907,10 +917,10 @@ return;
 }
 	
 
-//				if(ActiveMechineFailure()==1){
-//			return;
-//			
-//			}
+				if(ActiveMechineFailure()==1){
+			return;
+			
+			}
 
 	
 			  GV_ScreenCommu.ScreenAddr = EM_PAGE_ADDRESS;
@@ -938,7 +948,7 @@ return;
 
 }else if((*p_data==0x00)&&(*(p_data+1)==0x00)){
 
-//SuspendTaskHandler(&Handle_SendSDTimeDataToScreen);
+SuspendTaskHandler(&Handle_SendSDTimeDataToScreen);
 
 SYSTEM_DEBUG("\n SuspendTaskHandler *********** \n");
 
@@ -997,7 +1007,23 @@ Jump_to_now_page();
 
 
 
+void test002(void){
 
+
+//			  GV_ScreenCommu.ScreenAddr = EM_PAGE_ADDRESS;
+//	   GV_ScreenCommu.ScreenData =Array_Page_Uploading;
+
+//		GV_ScreenCommu.ScreenDataSize=2;
+//		DW_SCREEN_write_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize,1);//ÇÐ»»Ò³Ãæ13£¨±£´æÖÐ£©
+//	delay_ms(3000);
+		 GV_ScreenCommu.ScreenAddr = EM_SaveSettingFrom;///12345
+	  
+		GV_ScreenCommu.ScreenDataSize=EEPROM_SettingSaveDataCount/2;//12345
+		DW_SCREEN_read_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenDataSize,1);//
+SYSTEM_DEBUG("\n PageSettingConfirm *********** 0x%x   %d\n",GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenDataSize);
+
+
+}
 
 
 
@@ -1032,19 +1058,17 @@ if((*p_data==0x00)&&(*(p_data+1)==0xF1)){//µã»÷±£´æÉÏ´«°´Å¥£¬ÏÈ´ÓÆÁÄ»Ä³µØÖ·¿ªÊ¼¶
 	   GV_ScreenCommu.ScreenData =Array_Page_Uploading;
 
 		GV_ScreenCommu.ScreenDataSize=2;
-		DW_SCREEN_write_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize,0);//ÇÐ»»Ò³Ãæ13£¨±£´æÖÐ£©
-	
+//		DW_SCREEN_write_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize,0);//ÇÐ»»Ò³Ãæ13£¨±£´æÖÐ£©
+//	delay_ms(3000);
 		 GV_ScreenCommu.ScreenAddr = EM_SaveSettingFrom;///12345
 	  
 		GV_ScreenCommu.ScreenDataSize=EEPROM_SettingSaveDataCount/2;//12345
-		DW_SCREEN_read_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenDataSize,0);//
+		DW_SCREEN_read_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenDataSize,1);//
 SYSTEM_DEBUG("\n PageSettingConfirm *********** 0x%x   %d\n",GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenDataSize);
-
+//test002();
 	//ScreenParameter_SettingReturnCopyMomery(&GV_BatterySetTargetReturn,&GV_EEprom);
 	
 
-	
-	
 
 	
 
@@ -1132,7 +1156,7 @@ if(*p_data==0x00){
 		DW_SCREEN_write_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize,0);//ÇÐ»»Ò³Ãæ13
 	GV_ScreenAllCalibration.Rectify_pagenum=(*(p_data+1));
 		 GV_ScreenCommu.ScreenAddr = EM_rectifyShowChargeCurrent01_01+GV_ScreenAllCalibration.Rectify_pagenum*EM_RECTIFY_JUMP;
-	  
+	  delay_ms(20);
 		GV_ScreenCommu.ScreenDataSize=52;
 		DW_SCREEN_read_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenDataSize,0);//
 	  delay_ms(200);//¿ÕÏÐÖÐ¶ÏÊ±¼ä
@@ -1253,7 +1277,7 @@ SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t*)*p_data,num,"VolRectifyTailSave ***********
 	//SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t *)BigD_GV_BatterySetCalibration.BX_SetCCurrent,24,"*****cde  bb **");
 	
 	
-//	comu_SendslaveRectifydata();
+	comu_SendslaveRectifydata();
 	GV_ScreenAllCalibration.Rectify_data_integrality=0;
 //Delay(100);
 //SYSTEM_DEBUG("Battery_SET_SumlimitValue = %d",(uint16_t)GV_EEprom.Battery_SET_SumlimitValue);
@@ -1325,7 +1349,7 @@ if((*p_data==0x00)&&(*(p_data+1)==0xF1)){//µã»÷±£´æÉÏ´«°´Å¥£¬ÏÈ´ÓÆÁÄ»Ä³µØÖ·¿ªÊ¼¶
 
 		GV_ScreenCommu.ScreenDataSize=2;
 		DW_SCREEN_write_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize,0);//ÇÐ»»Ò³Ãæ13£¨±£´æÖÐ£©
-	
+	delay_ms(3);
 		 GV_ScreenCommu.ScreenAddr = EM_SEQUENCE_ENTERNEW_NUMBER;///12345
 	  
 		GV_ScreenCommu.ScreenDataSize=16;//12345
@@ -1391,7 +1415,7 @@ void ScreenJumpToMainPage(void){
 GV_ScreenCommu.ScreenAddr = EM_PAGE_ADDRESS;
 		GV_ScreenCommu.ScreenDataSize=2;
 		 GV_ScreenCommu.ScreenData =Array_Page_Language;
-		 DW_SCREEN_write_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize,0);//ÇÐ»»Ò³Ãæ7
+		 DW_SCREEN_write_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize,1);//ÇÐ»»Ò³Ãæ7
 SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t *)GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize*2,"*****JUMP TO****pagemain *******");
 }
 

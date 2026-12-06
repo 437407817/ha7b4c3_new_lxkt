@@ -129,53 +129,61 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart) {
 
 	SYSTEM_DEBUG("--UART Error: 0x%02x\n", error_code);
 	SYSTEM_INFO("\r\n----HAL_UART_ErrorCallback---\r\n");
+/* 1. 先停止当前串口 DMA */
+  HAL_UART_DMAStop(huart);
 
+  /* 2. 清除硬件错误标志 */
+  if (err & HAL_UART_ERROR_FE)  __HAL_UART_CLEAR_FLAG(huart, UART_CLEAR_FEF);
+  if (err & HAL_UART_ERROR_NE)  __HAL_UART_CLEAR_FLAG(huart, UART_CLEAR_NEF);
+  if (err & HAL_UART_ERROR_ORE) __HAL_UART_CLEAR_FLAG(huart, UART_CLEAR_OREF);
+	huart->ErrorCode = HAL_UART_ERROR_NONE;
 	//清除硬件错误标志位
-	__HAL_UART_CLEAR_FLAG(huart, UART_FLAG_ORE | UART_FLAG_NE | UART_FLAG_FE);
+//	__HAL_UART_CLEAR_FLAG(huart, UART_FLAG_ORE | UART_FLAG_NE | UART_FLAG_FE);
 
 #if USE_UART_COMMON_COM01_DMA_RX
 	if(huart->Instance == DMA_COM01_USARTx)
 	{
-		HAL_UART_DMAStop(huart);
+//		HAL_UART_DMAStop(huart);
+		SCB_InvalidateDCache_by_Addr((uint32_t *)RcvDmaQue_COM01_Data.g_rcvDataBuf, MAX_BUF_COM01_R_SIZE);
 		HAL_UART_Receive_DMA(huart, RcvDmaQue_COM01_Data.g_rcvDataBuf, MAX_BUF_COM01_R_SIZE);
 	}
 #endif
 #if USE_UART_COMMON_COM02_DMA_RX
 	if(huart->Instance == DMA_COM02_USARTx)
 	{
-		HAL_UART_DMAStop(huart);
+		SCB_InvalidateDCache_by_Addr((uint32_t *)RcvDmaQue_COM02_Data.g_rcvDataBuf, MAX_BUF_COM02_R_SIZE);
 		HAL_UART_Receive_DMA(huart, RcvDmaQue_COM02_Data.g_rcvDataBuf, MAX_BUF_COM02_R_SIZE);
 	}
 #endif
 #if USE_UART_COMMON_COM03_DMA_RX
 	if(huart->Instance == DMA_COM03_USARTx)
 	{
-		HAL_UART_DMAStop(huart);
+		SCB_InvalidateDCache_by_Addr((uint32_t *)RcvDmaQue_COM03_Data.g_rcvDataBuf, MAX_BUF_COM03_R_SIZE);
 		HAL_UART_Receive_DMA(huart, RcvDmaQue_COM03_Data.g_rcvDataBuf, MAX_BUF_COM03_R_SIZE);
 	}
 #endif
 #if USE_UART_COMMON_COM04_DMA_RX
 	if(huart->Instance == DMA_COM04_USARTx)
 	{
-		HAL_UART_DMAStop(huart);
+		SCB_InvalidateDCache_by_Addr((uint32_t *)RcvDmaQue_COM04_Data.g_rcvDataBuf, MAX_BUF_COM04_R_SIZE);
 		HAL_UART_Receive_DMA(huart, RcvDmaQue_COM04_Data.g_rcvDataBuf, MAX_BUF_COM04_R_SIZE);
 	}
 #endif
 #if USE_UART_COMMON_COM05_DMA_RX
 	if(huart->Instance == DMA_COM05_USARTx)
 	{
-		HAL_UART_DMAStop(huart);
+		SCB_InvalidateDCache_by_Addr((uint32_t *)RcvDmaQue_COM05_Data.g_rcvDataBuf, MAX_BUF_COM05_R_SIZE);
 		HAL_UART_Receive_DMA(huart, RcvDmaQue_COM05_Data.g_rcvDataBuf, MAX_BUF_COM05_R_SIZE);
 	}
 #endif
 #if USE_UART_COMMON_COM06_DMA_RX
 	if(huart->Instance == DMA_COM06_USARTx)
 	{
-		HAL_UART_DMAStop(huart);
+		SCB_InvalidateDCache_by_Addr((uint32_t *)RcvDmaQue_COM06_Data.g_rcvDataBuf, MAX_BUF_COM06_R_SIZE);
 		HAL_UART_Receive_DMA(huart, RcvDmaQue_COM06_Data.g_rcvDataBuf, MAX_BUF_COM06_R_SIZE);
 	}
 #endif
-
+SYSTEM_DEBUG("--UART Error: 0x%02x\n", error_code);
 	#if USE_LETTER_SHELL&&USE_OS
 	if(huart == &huart_shell_Handle){
 	HAL_UART_Shell_ErrorCallback(huart);

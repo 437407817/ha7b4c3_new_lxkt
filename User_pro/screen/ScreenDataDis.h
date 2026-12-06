@@ -593,15 +593,15 @@ void ScreenSendVolDataToScreen(void);
 
 void Screen_SetParrleChargeIconState(void);
 
-void screendataswitch(uint8_t num,uint8_t** p_data);
+void screendataswitch(uint8_t num,uint8_t** p_data,uint8_t Concise_num,uint8_t** p_Concise_p_data);
 
 
 
 void ScreenSendALLVolToDis(void);
 
-void SCREEN_write_cmd(uint16_t addr, uint16_t *buf, uint16_t size);
+//void SCREEN_write_cmd(uint16_t addr, uint16_t *buf, uint16_t size);
 
-void SCREEN_read_cmd(uint16_t addr, uint8_t num);
+//void SCREEN_read_cmd(uint16_t addr, uint8_t num);
 
 void ScreenSettingParaSend(void);
 

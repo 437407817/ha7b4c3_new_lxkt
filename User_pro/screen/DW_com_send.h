@@ -10,7 +10,7 @@
 
 
 
-#define DW_CRC16   0
+#define DW_CRC16   1
 
 void DW_SCREEN_write_cmd(uint16_t addr, uint16_t *buf, uint16_t size);
 void DW_SCREEN_write_cmd_print(uint16_t addr, uint16_t *buf, uint16_t size, uint16_t debugprint) ;

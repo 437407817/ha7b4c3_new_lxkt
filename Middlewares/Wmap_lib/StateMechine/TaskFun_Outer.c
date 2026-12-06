@@ -50,7 +50,7 @@ TaskComps_t g_taskComps[] =
 //	 {0, 1000,   5000, Disable,0 , Handle_DWT},
    {0, 1000,   3000, Disable,0 , Handle_usart},
 	 {0, 20000,   20000,  Enable,2,Handle_test },	
-	 {0, 2000,   8000,  Disable,10,Handle_test2},	
+	 {0, 15000,   75000,  Disable,10,Handle_test2},	
 	 	 {0, 1000,   3000,  Disable,10,Handle_led},	
 //		 {0, 2000,   2000,  Disable,10,Handle_DMA_USART_Save},	
 //		  {0, 2000,   200,  Disable,10,Handle_DMA_USART_Send},
@@ -68,8 +68,8 @@ TaskComps_t g_taskComps[] =
 		 
 		 	#if TESTUsartCOMMONDMASendSaveAndSend
 //		 {0, 2000,   2000,  Disable,10,Handle_DMA_USART_Save},	//多任务测试效果最佳
-		  {0, 2000,   2000,  Disable,10,Handle_COMMON_DMA_USART_Send},  //多任务测试效果最佳
-			{0, 2000,   2000,  Disable,10,Handle_QUEUE_USART_COMMON_GETBUFF_PRINT}, 
+//		  {0, 2000,   2000,  Disable,10,Handle_COMMON_DMA_USART_Send},  //多任务测试效果最佳
+			{0, 2000,   500,  Disable,10,Handle_QUEUE_USART_COMMON_GETBUFF_PRINT}, 
 		#endif
 		 
 		 
@@ -134,6 +134,8 @@ static uint16_t i=0;
   SYSTEM_BIGNUM_DEC(1,ii,"Handle_test2 is i=%d  ",i++);
 //	printf("Handle_test2 is i=%d---%llu",i++,ii);
 //printf("xxxxxxxxxxxxxxxxx------------- ");
+//	 test002();
+	 ScreenSettingParaSend();
 }
 
 

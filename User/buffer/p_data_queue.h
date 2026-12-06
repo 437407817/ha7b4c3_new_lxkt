@@ -52,7 +52,7 @@ typedef struct str_nood_data_buff {
 
 
 #define q_QUEUE_NODE_NUM_UsartDMAsend        (1*4) //缓冲队列的个数需要为2的幂,否则出错//最大多少组
-#define QSENDMAXBUFFSIZE	50
+#define QSENDMAXBUFFSIZE	256
 
 #define q_QUEUE_NODE_DATA_LEN_UsartDMAsend   (1 * QSENDMAXBUFFSIZE) //每组多少个数
 
@@ -74,7 +74,7 @@ typedef struct str_nood_data_buff {
 #define q_QUEUE_NODE_DATA_LEN_GROUP_5   (1 * 50)
 
 #define q_QUEUE_NODE_NUM_GROUP_6        (1*4) //缓冲队列的个数需要为2的幂,否则出错
-#define q_QUEUE_NODE_DATA_LEN_GROUP_6   (1 * 50)
+#define q_QUEUE_NODE_DATA_LEN_GROUP_6   (1 * COM06_UNIFIED_SEND_MAX_LEN)
 //#define creat_que(que_name, len)	\
 //    unsigned char que_buf_##que_name[len] = {0}; \
 //    que_t que_##que_name = {que_buf_##que_name, len, 0, 0}; \

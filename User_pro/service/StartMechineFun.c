@@ -9,7 +9,7 @@
 //#include "./controller/StateFun.h"
 
 
-
+#include "./service/Workled.h"
 
 #include "./screen/ScreenDataDis.h"
 #include "./controller/DisStateFun.h"
@@ -55,13 +55,13 @@ void LedOpen_ByBoardidFun(uint8_t boardid){
 	case EM_SC_CONSTANTCURRENT_CHARGE:
 		
 //		TurnParrelCharge_led_ON;
-//	 turnOnLight(1); break;
+	 turnOnLight(1); break;
 
 	case EM_SC_CONSTANTCURRENT_DISCHARGE:	
-//		turnOnLight(2); break;
+		turnOnLight(2); break;
 
 	case EM_SC_CONSTANTCURRENT_BALANCE:	
-//		turnOnLight(3); break;
+		turnOnLight(3); break;
      break;	
 		
 	default:

@@ -97,10 +97,12 @@
 #include "./usart/bsp_usart_common_dma.h"
 #include "./spi/bsp_spi.h"
 #include "./spi/bsp_spi_flash.h"
+#include "./controller/StateFun.h"
 
 #include "./sensor/DS1302.h"
 #include "./io/bsp_io_input.h"
-
+#include "./global/GV_variable.h" 
+#include "./global/GV_enum.h"
 extern void WIFI_PDN_INIT(void);
 
 void ALL_Init_cfg(void){
@@ -223,7 +225,15 @@ TEST_ALL_TEST();
 
 //IWDG_Feed();
 
+	initGV_variable();
 
+	
+	ScreenJumpToMainPage();
+	
+	
+
+ // ALLperipheral_SingleTest();
+//IWDG_Feed();
 }
 
 //	RelayCHX_OFF_01To08;

@@ -200,6 +200,27 @@ static void TaskScheduleCb(void)
 	}
 }
 
+ void PrintTaskHandlerState(void (*pc)(void))
+{
+	if(pc==NULL){
+		
+	return;
+	}
+	for (uint8_t i = 0; i < TASK_NUM_MAX; i++)
+	{
+		if (*(g_taskComps[i].pTaskFuncCb)==*pc)                  // 判断时间片标志
+		{
+//			g_taskComps[i].run = 0;              // 标志清零
+//			g_taskComps[i].timCount=0;        // 执行调度业务功能模块
+			SYSTEM_INFO(" timCount=%d timRload=%d",g_taskComps[i].timCount,g_taskComps[i].timRload);
+
+			//return;
+		}
+	}
+}
+
+
+
 /**
 ***********************************************************
 * @brief 在main-while-before调用（0），初始化

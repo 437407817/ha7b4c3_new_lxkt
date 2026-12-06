@@ -73,7 +73,7 @@ if(GV_PowerDownState.powerdown_first_enter==0){
 	   GV_ScreenCommu.ScreenData =Array_Page_PowerDown;
 
 		GV_ScreenCommu.ScreenDataSize=2;
-//		SCREEN_write_cmd(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize);//切换页面
+		DW_SCREEN_write_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize,0);//切换页面
 	
 	
 	}
@@ -141,7 +141,7 @@ void ResumeLaunchPowerDownFun(void){
 	
 		memcpy(&GV_ScreenSetRunBoardState.Set_ChargeStateSelect,&GV_ScreenSetRunBoardState.Set_ChargeStateSelect_resume,16);
 	
-//	SCREEN_write_cmd(EM_Icon_Mode_Select_1,GV_ScreenSetRunBoardState.Set_ChargeStateSelect,8);//改图标
+	DW_SCREEN_write_cmd_print(EM_Icon_Mode_Select_1,GV_ScreenSetRunBoardState.Set_ChargeStateSelect,8,0);//改图标
 
 			MaintainStateRun_Start(16);
     LedOpen_All_ByBoardidFun();
