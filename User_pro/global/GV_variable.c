@@ -22,12 +22,12 @@
 //STR_GET_VOL_Data_t_unpacked GV_get_vol_real_data;
 #include "./pro_com/usart_485_232_send.h"
 
-
+#include "./TaskWorkHandle.h"
 #include "./TaskFun.h"
 #include "./TaskSema.h"
 #include "./service/EepromFun.h"
 #include "./service/DisposeDataFun.h"
-
+#include "./service/Comu485DataFun.h"
 //STR_SEND_RUN_DATA_t GV_send_run_state_data;
 
 //STR_SEND_RUN_DATA_t GV_send_run_state_bigdata;
@@ -134,7 +134,7 @@ str_SrceenChipEncode_data	GV_ScreenChipEncode;
 str_SendSlaveDownloadState	GV_SendSlaveDownloadState;
 str_SendSlaveDownloadState	GV_BigD_SendSlaveDownloadState;
 
-
+str_GetSlaveBatState	GV_GetSlaveBatState[BOARD_COUNT];
 
 
 
@@ -213,6 +213,7 @@ GV_ComuBoardState.commu_finishwork_Old_FLAG=0;
 //	comu_Sendslave_Rundata();
 //		delay_ms(100);
 //	}
+ScreenSettingParaSend();Delay(100);
 SendCommu485data();
 
 				DW_SCREEN_write_cmd_print(EM_Icon_Mode_Select_1,GV_ScreenSetRunBoardState.Set_ChargeStateSelect,8,0);
@@ -259,7 +260,7 @@ for(uint16_t i=0;i<BOARD_COUNT;i++)
 	GV_HardwareState.hard_board_whichIsActiveBit |= (1 << i);
 	}
 	
-	if((GV_ScreenSettingDataState.Set_Bat_SingleBattRun[i]&0x7fff)==0){
+	if((GV_ScreenSettingDataState.Set_Bat_SingleBattRun[i]&0x0fff)==0){
 		GV_CommSendToSlaveBoardState.S_Run[i]=0;	
 	};
 }
@@ -277,50 +278,74 @@ SYSTEM_DEBUG_BINARY(GV_HardwareState.hard_board_whichIsActiveBit,"");
 void AskUploadDataovertimefun(void){//如果发送1号板询问数据，超时时间达到，但没有接收1号板数据，则触发该函数
 
 //GV_HardwareState.hard_board_nowActive
-uint8_t i;
+//uint8_t i;
 //	uint8_t  top_board_count;
 //	
 //	top_board_count=GV_HardwareState.hard_1board_count+1
 	
-    for ( i = 0; i < GV_HardwareState.hard_board_count; i++) {
+//    for ( i = 0; i < GV_HardwareState.hard_board_count; i++) {
 
-        if ((GV_HardwareState.hard_board_whichIsActiveBit & (1 << i)) != 0 && i > (GV_HardwareState.hard_board_nowActive-1)) {//这里GV_HardwareState.hard_board_nowActive是从2开始，所以i必定从2开始
-					
-//          GV_ComuBoardState.check_overtime_askdata_timesflag[GV_HardwareState.hard_board_nowActive-1]+=1;
-					
-					GV_HardwareState.hard_board_nowActive = i+1;//如果2没有，则跳到3
-					
-					break;
-        }
+//        if ((GV_HardwareState.hard_board_whichIsActiveBit & (1 << i)) != 0 && i > (GV_HardwareState.hard_board_nowActive-1)) {//这里GV_HardwareState.hard_board_nowActive是从2开始，所以i必定从2开始
+//					
+////          GV_ComuBoardState.check_overtime_askdata_timesflag[GV_HardwareState.hard_board_nowActive-1]+=1;
+//					
+//					GV_HardwareState.hard_board_nowActive = i+1;//如果2没有，则跳到3
+//					
+//					break;
+//        }
 
-				if(i==GV_HardwareState.hard_board_count-1){//最后1次没有置位激活
-				GV_HardwareState.hard_board_nowActive = GV_HardwareState.hard_board_count+1;
-				
-				}
-    }
+//				if(i==GV_HardwareState.hard_board_count-1){//最后1次没有置位激活
+//				GV_HardwareState.hard_board_nowActive = GV_HardwareState.hard_board_count+1;
+//				
+//				}
+//    }
+	GV_CommSlaveAskState.A_DataType=0x00;
+	uint8_t nextBatt = FindNextBattAllGroup(GV_CommSlaveAskState.A_Addr);
+	SYSTEM_DEBUG("\n AskUploadDataovertimefun ********%d*** ",nextBatt);
+if (nextBatt != 0U)
+{
+	GV_CommSlaveAskState.A_Addr=nextBatt;
+    // nextBatt 就是结果
+			com_uart485_write_cmd_print(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,0,16);
+//		c485_write_cmd(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,1);
+	ResumeTaskHandler(&AskUploadDataovertimefun);//刷新计时
+	ResumeTaskHandler(&Handle_COMMON_DMA_USART_COM01_Send);
 	
+}
+else
+{
+//	SYSTEM_DEBUG("\n  +++++++++error    %d   %d \n",GV_CommSlaveAskState.A_Addr,GV_HardwareState.hard_board_nowActive);
+    // 没有比它更大的选中电池
+	GV_CommSlaveAskState.A_Addr=0xfd;
 	
-		
-		GV_CommSlaveAskState.A_DataType=0x00;
-		
-		
-		
-	if( GV_HardwareState.hard_board_nowActive > GV_HardwareState.hard_board_count ){
-	
-	GV_HardwareState.hard_board_nowActive =0;
-		GV_CommSlaveAskState.A_Addr=0xfd;
-		
-		com_uart485_write_cmd_print(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,0,1);
+			com_uart485_write_cmd_print(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,0,14);
 		
 		
 	SuspendTaskHandler(&AskUploadDataovertimefun);
+	SuspendTaskHandler(&Handle_COMMON_DMA_USART_COM01_Send);
+	
+}
 		
-	}else{
-		GV_CommSlaveAskState.A_Addr=GV_HardwareState.hard_board_nowActive;
-		com_uart485_write_cmd_print(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,0,1);
-//		c485_write_cmd(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,1);
-	ResumeTaskHandler(&AskUploadDataovertimefun);//刷新计时
-	}
+		
+		
+		
+		
+//	if( GV_HardwareState.hard_board_nowActive > GV_HardwareState.hard_board_count ){
+//	
+//	GV_HardwareState.hard_board_nowActive =0;
+//		GV_CommSlaveAskState.A_Addr=0xfd;
+//		
+//		com_uart485_write_cmd_print(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,0,1);
+//		
+//		
+//	SuspendTaskHandler(&AskUploadDataovertimefun);
+//		
+//	}else{
+//		GV_CommSlaveAskState.A_Addr=GV_HardwareState.hard_board_nowActive;
+//		com_uart485_write_cmd_print(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,0,1);
+////		c485_write_cmd(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,1);
+//	ResumeTaskHandler(&AskUploadDataovertimefun);//刷新计时
+//	}
 	
 
 	

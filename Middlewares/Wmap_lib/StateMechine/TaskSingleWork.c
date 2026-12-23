@@ -1,6 +1,6 @@
 
 
-#include "./controller/TaskSingleWork.h"
+#include "./TaskSingleWork.h"
 
 
 //#include "./sys/bsp_systime.h"   
@@ -10,7 +10,7 @@
 
 
 #include "./screen/DW_com_send.h"
-
+#include "./TaskWorkHandle.h"
 //#include "./io/OUT_io/bsp_gpio_out.h" 
 
 #include "./DataConvert/data_convert.h"
@@ -27,7 +27,7 @@
 //#include "./usart/bsp_usart_sd.h"
 
 #include "./communication/SD_485Dis.h"
-#include "./communication/Comu485DataFun.h"
+#include "./service/Comu485DataFun.h"
 #include "./TaskFun.h"
 #include "./TaskSema.h"
 //#include "./controller/TaskFun.h"
@@ -85,6 +85,26 @@ extern uint16_t Array_WorkType_Finish[4];//工作完成
 extern uint16_t Array_WorkType_Finish_English[ETE_Size];//工作完成
 extern uint16_t Array_ErrorType_MachineBreakdown_English[ETE_Size];
 extern uint16_t Array_WorkType_wrongstop01[4];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 //static uint32_t starttime=0,overtime=0;
 /**
@@ -452,7 +472,7 @@ void Handle_SendSDTimeDataToScreen(void){
 void Handle_SendSlaveAskdataAfter50MS(void){
 //SYSTEM_DEBUG(" ==s485_SendSlaveAskdataAfter50MS   1");
 //		Calculate_StartRunTime(&starttime5);
-//SYSTEM_INFO("Handle_SendSlaveAskdataAfter50MS  %d \n",starttime5);
+SYSTEM_INFO("Handle_SendSlaveAskdataAfter50MS  ,========= \n");
 	
 	
 	
@@ -461,7 +481,8 @@ void Handle_SendSlaveAskdataAfter50MS(void){
 	
 //	SYSTEM_DEBUG(" ==s485_SendSlaveAskdataAfter50MS   2");
 	SuspendTaskHandler(&Handle_SendSlaveAskdataAfter50MS);
-	
+	ResumeTaskHandler(&AskUploadDataovertimefun);
+	ResumeTaskHandler(&Handle_COMMON_DMA_USART_COM01_Send);
 //	SYSTEM_DEBUG(" ==s485_SendSlaveAskdataAfter50MS   3");
 	
 //	SYSTEM_INFO("Handle_SendSlaveAskdataAfter50MS  %d \n",Calculate_diffRunTime(&starttime5,&overtime5));

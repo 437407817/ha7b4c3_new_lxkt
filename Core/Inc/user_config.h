@@ -89,6 +89,10 @@
 
 #define COM06_UNIFIED_SEND_MAX_LEN     (256U)
 
+
+//为什么128以上可以，而64往下就不行
+#define COM01_UNIFIED_FRAME_MAX_LEN     (128U)
+#define COM01_UNIFIED_SEND_MAX_LEN     (128U)
 //#define HAL_GPIO_MODULE_ENABLED
 //#define HAL_I2C_MODULE_ENABLED
 

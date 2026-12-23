@@ -268,7 +268,7 @@
 
 #define USE_COM03_COM485_IT_1				1
 
-#define USE_COM03_COM485_FUN        1   
+#define USE_COM03_COM485_FUN        0   
 /************************ COM04 配置（替换原USART6） ************************/
 
 #define COMMON_COM04_RS485_ENTER_TX   HAL_GPIO_WritePin(IO485_4_GPIO_PORT, IO485_4_PIN, GPIO_PIN_SET)
@@ -311,7 +311,7 @@
 
 #define USE_COM04_COM485_IT_1				1
 
-#define USE_COM04_COM485_FUN        1   
+#define USE_COM04_COM485_FUN        0   
 
 /************************ COM05 配置（替换原USART6） ************************/
 
@@ -357,7 +357,7 @@
 
 #define USE_COM05_COM485_IT_1				1
 
-#define USE_COM05_COM485_FUN        1   
+#define USE_COM05_COM485_FUN        0   
 
 /************************ COM06 配置（替换原USART6） ************************/
 

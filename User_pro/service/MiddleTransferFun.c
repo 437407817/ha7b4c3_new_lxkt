@@ -209,7 +209,7 @@ void SendCommu485data(void){
 
 CopyAndPack_SlaveStateTransfer();
 //	comu_Sendslave_Rundata();
-com_uart485_write_cmd_print(&GV_SendSlaveDownloadState.Addr, sizeof(GV_SendSlaveDownloadState), CTRL_CODE_SET,0,1);
+com_uart485_write_cmd_print(&GV_SendSlaveDownloadState.Addr, sizeof(GV_SendSlaveDownloadState), CTRL_CODE_SET,0,2);
 	
 }
 

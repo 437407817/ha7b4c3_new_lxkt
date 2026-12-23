@@ -2128,14 +2128,14 @@
               <FilePath>..\..\Middlewares\Wmap_lib\StateMechine\TaskSemaFun_Outer.c</FilePath>
             </File>
             <File>
+              <FileName>TaskSingleWork.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Middlewares\Wmap_lib\StateMechine\TaskSingleWork.c</FilePath>
+            </File>
+            <File>
               <FileName>TaskWorkHandle.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\Middlewares\Wmap_lib\StateMechine\TaskWorkHandle.c</FilePath>
-            </File>
-            <File>
-              <FileName>TaskSingleWork.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\User_pro\controller\TaskSingleWork.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -7264,11 +7264,6 @@
                 </FileArmAds>
               </FileOption>
             </File>
-            <File>
-              <FileName>Comu485DataFun.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\User_pro\communication\Comu485DataFun.c</FilePath>
-            </File>
           </Files>
         </Group>
         <Group>
@@ -7398,6 +7393,16 @@
               <FileName>MiddleTransferFun.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\User_pro\service\MiddleTransferFun.c</FilePath>
+            </File>
+            <File>
+              <FileName>Com485Dis.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User_pro\service\Com485Dis.c</FilePath>
+            </File>
+            <File>
+              <FileName>Comu485DataFun.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User_pro\service\Comu485DataFun.c</FilePath>
             </File>
           </Files>
         </Group>

@@ -25,7 +25,7 @@ void CopyEEpromDatatoSettingData(void);
 void calculateVolDataFun(void);
 void SlaveCalibrationcalculate(void);
 
-void AskUploadDataovertimefun(void);
+//void AskUploadDataovertimefun(void);
 
 
 void clearScreenDataVol(void);

@@ -14,7 +14,7 @@
  #include "./middle_business/usart_485_dataGet.h"
  #include "./pro_com/usart_485_232_send.h"
  #include "./usart/bsp_usart_dma.h"
- 
+ #include "./service/Com485Dis.h"
  #include "./usart/bsp_usart_common_com485.h"
 /**
 ***********************************************************************
@@ -320,6 +320,106 @@ void Usart485CommonComTask(UartComInstance *pInst,
     }
 #endif
 }
+
+
+
+void Usart485CommonCom01Task(UartComInstance *pInst,
+                           uint8_t *extReadBuf,
+                           uint16_t extReadBufMaxLen)
+{
+    uint8_t *readBuf = NULL;
+    uint16_t readBufMaxLen = 0U;
+
+    if(pInst == NULL || pInst->pRcvQueue == NULL)
+    {
+			SYSTEM_ERROR("Usart GET ERROR 01\n");
+        return;
+    }
+
+    //选择缓冲区：外部优先，外部为NULL则使用实例自带
+    if(extReadBuf != NULL)
+    {
+        readBuf = extReadBuf;
+        readBufMaxLen = extReadBufMaxLen;
+			
+    }
+    else
+    {
+        readBuf = pInst->parseBuf;
+        readBufMaxLen = pInst->parseBufLen;
+    }
+
+    //有效性校验
+    if(readBuf == NULL || readBufMaxLen == 0U)
+    {
+			SYSTEM_ERROR("Usart GET ERROR 02\n");
+        return;
+    }
+
+    QueueType_t *pRcvQueue = pInst->pRcvQueue;
+    uint32_t qcp = 0U;
+
+#if 1
+    while ((QueueCount(pRcvQueue) >= PACKET_DATA_LEN_MIN) && (QueuePop(pRcvQueue, &readBuf[0]) == QUEUE_OK))
+    {
+        if (readBuf[0] != FRAME_REC_HEAD_0)
+        {
+            continue;
+        }
+
+        if ((QueuePop(pRcvQueue, &readBuf[1]) == QUEUE_EMPTY) || (readBuf[1] != FRAME_REC_HEAD_1))
+        {
+            SYSTEM_ERROR("XX A5 data is not right 0X%x\n",readBuf[1]);
+            continue;
+        }
+
+        if ((QueuePop(pRcvQueue, &readBuf[2]) == QUEUE_EMPTY) || (readBuf[2] > PACKET_DATA_LEN_MAX))
+        {
+            SYSTEM_ERROR("num count data is not right1,%d \n",readBuf[2]);
+            continue;
+        }
+
+        if((readBuf[2] + 3U) > readBufMaxLen)
+        {
+            SYSTEM_ERROR("parse frame buf overflow!\n");
+            continue;
+        }
+
+        qcp = QueuePopArray(pRcvQueue, &readBuf[3], readBuf[2]);
+        if (qcp!= readBuf[2])
+        {
+            SYSTEM_ERROR("num count data is not right2,%d ,%d \n",qcp,readBuf[2]);
+            continue;
+        }
+
+#if c485_232_CRC16
+        if (CalCRC16(readBuf, readBuf[2] + 3) != 0)
+        {
+            SYSTEM_ERROR("CalCRC16 ERROR\n");
+            continue;
+        }
+#endif
+//SYSTEM_INFO("0x%02X ----", readBuf[0]);
+        if (readBuf[FUNC_DATA_IDX] == SLAVE_CTRL_CODE)
+        {
+            if(pInst->pSlaveProcCb != NULL)
+            {
+                pInst->pSlaveProcCb(readBuf, readBuf[2] + 3U);
+            }
+        }
+    }
+#else
+    while ((QueueCount(pRcvQueue) >= 1U) && (QueuePop(pRcvQueue, &readBuf[0]) == QUEUE_OK))
+    {
+        SYSTEM_INFO("0x%02X ", readBuf[0]);
+//			continue;
+//			pInst->pSlaveProcCb(readBuf, extReadBufMaxLen);
+    }
+#endif
+}
+
+
+
 
 void UsartScreen485CommonComTask(UartComInstance *pInst,
                                    uint8_t *extReadBuf,
@@ -632,11 +732,17 @@ void UsartScreen485CommonComTask2(UartComInstance *pInst,
  #if USE_COM01_COM485_FUN
 static void COM01_frame_process(uint8_t *frameBuf, uint16_t frameLen)
 {
-	#if 0
-    if(frameBuf == NULL || frameLen < 3U)
+	#if 1
+    if(frameBuf == NULL || frameLen < 9U)
     {
         return;
     }
+		uint8_t *pSubBuf = &frameBuf[3];   // 一级指针，指向frameBuf第3号偏移
+		uint8_t *pSubBuf2 = &frameBuf[4];   // 一级指针，指向frameBuf第3号偏移
+//		SYSTEM_DEBUG("COM06_dw-data------- --00-");
+SYSTEM_DEBUG_ARRAY_MESSAGE_HorA(0,frameBuf,frameLen,"COM01_dw-data= %d\r\n",frameLen);		
+COM01dataswitch(frameLen-5,&pSubBuf,frameLen-6,&pSubBuf2);
+    // frameBuf[0] = FRAME_REC_HEAD_0
 
     // frameBuf[0] = FRAME_REC_HEAD_0
     // frameBuf[1] = FRAME_REC_HEAD_1

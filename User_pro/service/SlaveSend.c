@@ -5,7 +5,7 @@
 
  #include "./sys/sysio.h"
   
-
+#include "./TaskWorkHandle.h"
 #include "./io/bsp_io_output.h" 
 
 #include "./project_API/hardware_interface_api.h"   
@@ -25,7 +25,7 @@
 
 //#include "./TaskFun_Outer.h"
 #include "./TaskFun.h"
-#include "./controller/TaskSingleWork.h"
+#include "./TaskSingleWork.h"
 
 extern str_CommSlaveAskState GV_CommSlaveAskState;
 
@@ -43,9 +43,9 @@ void SendToSlaveCommu485data(void){
 void comu_SendslaveAskdata(void){
 GV_CommSlaveAskState.A_Addr=0xFE;
 //	SYSTEM_DEBUG(" ==s485_SendSlaveAskdataAfter50MS   1");
-	com_uart485_write_cmd_print(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,1,EM_NotPrint);
+	com_uart485_write_cmd_print(&GV_CommSlaveAskState.A_Addr, sizeof(GV_CommSlaveAskState), CTRL_CODE_ASK,1,99);
 	ResumeTaskHandler(&Handle_SendSlaveAskdataAfter50MS);
-	
+	ResumeTaskHandler(&Handle_COMMON_DMA_USART_COM01_Send);
 //SYSTEM_INFO("\n 485-FE-ask T=%d\n",GetSysRunTime());
 }
 /**

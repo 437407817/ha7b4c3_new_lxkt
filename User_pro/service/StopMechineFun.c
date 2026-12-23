@@ -27,7 +27,7 @@
 //extern str_BatterySetCalibration GV_BatterySetCalibration;
 //extern str_ComuBoardState GV_ComuBoardState;
 #include <string.h>
-#include "./controller/TaskSingleWork.h"
+#include "./TaskSingleWork.h"
 #include "./screen/DW_com_send.h"
 
 

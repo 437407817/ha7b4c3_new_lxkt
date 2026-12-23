@@ -42,10 +42,10 @@ typedef struct str_nood_data_buff {
 
 // 定义不同的队列节点数量和数据长度宏
 #define q_QUEUE_NODE_NUM_1        (8)  //缓冲队列的个数需要为2的幂,否则出错
-#define q_QUEUE_NODE_DATA_LEN_1   (1 * 50)
+#define q_QUEUE_NODE_DATA_LEN_1   (1 * 32*2)
 
 #define q_QUEUE_NODE_NUM_2        (1*4) //缓冲队列的个数需要为2的幂,否则出错
-#define q_QUEUE_NODE_DATA_LEN_2   (1 * 50)
+#define q_QUEUE_NODE_DATA_LEN_2   (1 * 32*2)
 
 
 
@@ -59,19 +59,19 @@ typedef struct str_nood_data_buff {
 
 
 #define q_QUEUE_NODE_NUM_GROUP_1        (1*4) //缓冲队列的个数需要为2的幂,否则出错
-#define q_QUEUE_NODE_DATA_LEN_GROUP_1   (1 * 50)
+#define q_QUEUE_NODE_DATA_LEN_GROUP_1   (1 * COM01_UNIFIED_SEND_MAX_LEN)
 
 #define q_QUEUE_NODE_NUM_GROUP_2        (1*4) //缓冲队列的个数需要为2的幂,否则出错
-#define q_QUEUE_NODE_DATA_LEN_GROUP_2   (1 * 50)
+#define q_QUEUE_NODE_DATA_LEN_GROUP_2   (1 * 32*2)
 
 #define q_QUEUE_NODE_NUM_GROUP_3        (1*4) //缓冲队列的个数需要为2的幂,否则出错
-#define q_QUEUE_NODE_DATA_LEN_GROUP_3   (1 * 50)
+#define q_QUEUE_NODE_DATA_LEN_GROUP_3   (1 * 32*2)
 
 #define q_QUEUE_NODE_NUM_GROUP_4        (1*4) //缓冲队列的个数需要为2的幂,否则出错
-#define q_QUEUE_NODE_DATA_LEN_GROUP_4   (1 * 50)
+#define q_QUEUE_NODE_DATA_LEN_GROUP_4   (1 * 32*2)
 
 #define q_QUEUE_NODE_NUM_GROUP_5        (1*4) //缓冲队列的个数需要为2的幂,否则出错
-#define q_QUEUE_NODE_DATA_LEN_GROUP_5   (1 * 50)
+#define q_QUEUE_NODE_DATA_LEN_GROUP_5   (1 * 32*2)
 
 #define q_QUEUE_NODE_NUM_GROUP_6        (1*4) //缓冲队列的个数需要为2的幂,否则出错
 #define q_QUEUE_NODE_DATA_LEN_GROUP_6   (1 * COM06_UNIFIED_SEND_MAX_LEN)

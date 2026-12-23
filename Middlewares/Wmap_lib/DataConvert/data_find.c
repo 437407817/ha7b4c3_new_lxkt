@@ -16,6 +16,26 @@
 
 
 
+/**
+ * 查找uint16_t变量中最低位为1的位置（从1开始计数，最低位为1）
+ * @param value 待检查的uint16_t值
+ * @return 最低位1的位置（1~16），若值为0则返回0
+ */
+uint8_t findLowestSetBit(uint16_t value)
+{
+    if (value == 0)
+    {
+        return 0;
+    }
+
+    uint8_t position = 1;
+    while ((value & 1U) == 0)
+    {
+        value >>= 1;
+        position++;
+    }
+    return position;
+}
 
 
 

@@ -1,5 +1,5 @@
-#ifndef __TASKSINGLEWORK_H
-#define	__TASKSINGLEWORK_H
+#ifndef __TASKWORKHANDLE_H
+#define	__TASKWORKHANDLE_H
 
 
 #include "stm32_FH_xxx_hal.h"
@@ -10,8 +10,8 @@
 
 
 
-
-
+void Handle_QUEUE_USART_COMMON_GETBUFF_SCREEN(void);
+void Handle_QUEUE_USART_COMMON_GETBUFF_COM485(void);
 
 
 void Handle_test3(void);
@@ -37,7 +37,7 @@ void Handle_QUEUE_USART_COMMON_GETBUFF_PRINT(void);
 
 void Handle_letter_Shell_NoOsWhile(void);
 
-
+void Handle_COMMON_DMA_USART_COM01_Send(void);
 
 #endif /* __TASKSINGLEWORK_H */
 

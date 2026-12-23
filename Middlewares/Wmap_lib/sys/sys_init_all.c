@@ -136,8 +136,9 @@ DWT_Init();
 
 
 USART_COMMON_COM485_232_ComDrvInit();
-
+SYSTEM_DEBUG("COM485_232_ComDrvInit over\n");
 USART_COMMON_TX_RX_DMA_ConfigALL();
+SYSTEM_DEBUG("DMA_ConfigALL over\n");
 
 
 

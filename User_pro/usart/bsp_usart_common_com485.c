@@ -1075,10 +1075,21 @@ void UART_COMMON_Instance_SendArray(UartComInstance *pInst, uint8_t *array, uint
 
 void UART_COMMON_Instance_SendArray_DMA(UartComInstance *pInst, uint8_t *array, uint16_t num)
 {
-    if(pInst == NULL || pInst->huart_handle == NULL || array == NULL || num == 0)
-        return;
+    if(pInst == NULL || pInst->huart_handle == NULL ){
+		
+		 return;
+		}
+		    U485ComUsartSend_Callback_t *pCb = &pInst->sendCbStore;
+    if( array == NULL || num == 0){
+			
+		    if(pCb->U485ComSendAllFunc != NULL)
+    {
+        pCb->U485ComSendAllFunc(pInst,array,num);
+    }
+		 return;
+		}  
 
-    U485ComUsartSend_Callback_t *pCb = &pInst->sendCbStore;
+
 #if 1		
     if(pCb->U485ComSendDmaSaveDataFunc != NULL)
     {

@@ -129,9 +129,9 @@ void Handle_QUEUE_USART_COMMON_GETBUFF_PRINT(void){//success
 	
 	
 	
-#if (USE_COM01_COM485_FUN)
-	Usart485CommonComTask(&COM01_com485Inst, NULL, 0);
-#endif
+//#if (USE_COM01_COM485_FUN)
+//	Usart485CommonComTask(&COM01_com485Inst, NULL, 0);
+//#endif
 	
 #if (USE_COM02_COM485_FUN)	
 	Usart485CommonComTask(&COM02_com485Inst, NULL, 0);
@@ -149,9 +149,9 @@ void Handle_QUEUE_USART_COMMON_GETBUFF_PRINT(void){//success
 	Usart485CommonComTask(&COM05_com485Inst, NULL, 0);
 #endif
 	
-#if (USE_COM06_COM485_FUN)	
-	UsartScreen485CommonComTask(&COM06_com485Inst, NULL, 0);
-#endif
+//#if (USE_COM06_COM485_FUN)	
+//	UsartScreen485CommonComTask(&COM06_com485Inst, NULL, 0);
+//#endif
 		
 	
 
@@ -159,9 +159,24 @@ void Handle_QUEUE_USART_COMMON_GETBUFF_PRINT(void){//success
 }
 
 
+void Handle_QUEUE_USART_COMMON_GETBUFF_SCREEN(void){
 
 
+#if (USE_COM06_COM485_FUN)	
+	UsartScreen485CommonComTask(&COM06_com485Inst, NULL, 0);
+#endif
 
+
+}
+void Handle_QUEUE_USART_COMMON_GETBUFF_COM485(void){
+
+
+#if (USE_COM01_COM485_FUN)
+	Usart485CommonComTask(&COM01_com485Inst, NULL, 0);
+#endif
+
+
+}
 #include "./usart/bsp_usart_common_dma.h"
 
 
@@ -171,12 +186,23 @@ void Handle_COMMON_DMA_USART_Send(void){
 Usart_COMMON_DMA_SendFUN_ALL();
 //UART_COMMON_SendAllFunc();
 
-SYSTEM_DEBUG("UART_COMMON_SendAllFunc --00-");
+//SYSTEM_DEBUG("UART_COMMON_SendAllFunc --00-");
 }
 
 
 
 
+void Handle_COMMON_DMA_USART_COM01_Send(void){
+
+	#if USE_COM01_COM485_FUN	
+//	UART_COMMON_Instance_SendArray_DMA(&COM01_com485Inst,(uint8_t *)"test1", 5U);
+	UART_COMMON_Instance_SendArray_DMA(&COM01_com485Inst,NULL, 0);
+	#endif
+
+//UART_COMMON_SendAllFunc();
+
+//SYSTEM_DEBUG("UART_COMMON_SendAllFunc --00-");
+}
 
 
 

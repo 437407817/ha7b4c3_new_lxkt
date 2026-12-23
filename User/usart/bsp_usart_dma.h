@@ -84,7 +84,9 @@ typedef void (*UartDmaTxPreStartCb_t)(void);
 typedef void (*UartDmaTxCpltCb_t)(void);
 
 typedef struct {
-uint8_t send_data[q_QUEUE_NODE_DATA_LEN_UsartDMAsend];
+//uint8_t send_data[q_QUEUE_NODE_DATA_LEN_UsartDMAsend];
+	uint8_t *send_data;                 /* 指向外部分配的发送缓冲区（建议 32 字节对齐） */
+    uint16_t send_buf_max_len;          /* send_data 指向缓冲区的最大字节数 */
 uint8_t	uart_tx_justSaveOver;	
 uint8_t	uart_tx_thisdatas_sendover;
 uint8_t	uart_tx_alldatas_sendfinish;

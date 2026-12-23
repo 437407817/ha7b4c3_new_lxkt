@@ -1,7 +1,7 @@
 #include "./TaskFun_Outer.h"
 #include "./TaskFun.h"
 #include "./sys/sysio.h"
-#include "./TaskWorkHandle.h"
+#include "./TaskSingleWork.h"
 //#include "./systick.h"
 
 //#include "./usart/bsp_usart.h"
@@ -17,10 +17,18 @@
  #include "./DataCache/data_stack.h"
  #include "./Sys/systick.h"
  #include "./usart/bsp_usart_common_dma.h"
- 
- 
- 
- 
+ #include "./global/GV_variable.h" 
+#include "./TaskWorkHandle.h"
+
+
+
+
+
+ #define FE_AFTER_WAITE_ASK_DATA_TIME   10
+#define OVERTIME_EACH_DATA_ASK   (FE_AFTER_WAITE_ASK_DATA_TIME+140)
+
+
+
 static void Handle_test(void);
 static void Handle_test2(void);
 
@@ -47,6 +55,7 @@ TaskComps_t g_taskComps[] =
   {0, 1,   1,   pull_data_from_485},	
 	{0, 1000,   1000,   Handle_FeedIWatchDog},	
 #endif	
+		{0, 4000, ASK_SLAVE_NOTWORK_DUTY_TIME,Disable,0 ,  Handle_SendVolDataToScreenAndAskSlave},
 //	 {0, 1000,   5000, Disable,0 , Handle_DWT},
    {0, 1000,   3000, Disable,0 , Handle_usart},
 	 {0, 20000,   20000,  Enable,2,Handle_test },	
@@ -64,12 +73,19 @@ TaskComps_t g_taskComps[] =
 		 {0, 2000,   2000,  Disable,10,Handle_DMA_USART_Save},	//多任务测试效果最佳
 		  {0, 2000,   200,  Disable,10,Handle_DMA_USART_Send},  //多任务测试效果最佳
 		#endif
+		 {0, 0,   FE_AFTER_WAITE_ASK_DATA_TIME,  Disable,0 ,  Handle_SendSlaveAskdataAfter50MS},
 		 
 		 
+						{0, 0,   700, Disable,0 ,  AskUploadDataovertimefun},	
+						{0, 0,   200,  Disable,0,Handle_COMMON_DMA_USART_COM01_Send},  //多任务测试效果最佳
+			
 		 	#if TESTUsartCOMMONDMASendSaveAndSend
 //		 {0, 2000,   2000,  Disable,10,Handle_DMA_USART_Save},	//多任务测试效果最佳
-//		  {0, 2000,   2000,  Disable,10,Handle_COMMON_DMA_USART_Send},  //多任务测试效果最佳
-			{0, 2000,   500,  Disable,10,Handle_QUEUE_USART_COMMON_GETBUFF_PRINT}, 
+		  {0, 2000,   500,  Disable,10,Handle_COMMON_DMA_USART_Send},  //多任务测试效果最佳
+
+//			{0, 2000,   500,  Disable,10,Handle_QUEUE_USART_COMMON_GETBUFF_PRINT}, 
+			{0, 100,   100,  Disable,10,Handle_QUEUE_USART_COMMON_GETBUFF_COM485}, 
+			{0, 2000,   500,  Disable,10,Handle_QUEUE_USART_COMMON_GETBUFF_SCREEN}, 
 		#endif
 		 
 		 
@@ -135,7 +151,7 @@ static uint16_t i=0;
 //	printf("Handle_test2 is i=%d---%llu",i++,ii);
 //printf("xxxxxxxxxxxxxxxxx------------- ");
 //	 test002();
-	 ScreenSettingParaSend();
+//	 ScreenSettingParaSend();
 }
 
 

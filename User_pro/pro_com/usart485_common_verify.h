@@ -26,7 +26,9 @@ void Usart485CommonComTask(UartComInstance *pInst,uint8_t *readBuf,uint16_t read
 void UsartScreen485CommonComTask(UartComInstance *pInst,
                            uint8_t *extReadBuf,
                            uint16_t extReadBufMaxLen);
-
+void Usart485CommonCom01Task(UartComInstance *pInst,
+                           uint8_t *extReadBuf,
+                           uint16_t extReadBufMaxLen);
 
 void Usart485CommonComAppInit(void);
 

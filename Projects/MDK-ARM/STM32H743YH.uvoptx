@@ -119,6 +119,21 @@
       <TargetDriverDllRegistry>
         <SetRegEntry>
           <Number>0</Number>
+          <Key>ARMRTXEVENTFLAGS</Key>
+          <Name>-L70 -Z18 -C0 -M0 -T1</Name>
+        </SetRegEntry>
+        <SetRegEntry>
+          <Number>0</Number>
+          <Key>DLGTARM</Key>
+          <Name>(1010=-1,-1,-1,-1,0)(6017=-1,-1,-1,-1,0)(1008=-1,-1,-1,-1,0)(6016=832,98,1090,751,1)(1012=-1,-1,-1,-1,0)</Name>
+        </SetRegEntry>
+        <SetRegEntry>
+          <Number>0</Number>
+          <Key>ARMDBGFLAGS</Key>
+          <Name></Name>
+        </SetRegEntry>
+        <SetRegEntry>
+          <Number>0</Number>
           <Key>UL2CM3</Key>
           <Name>UL2CM3(-S0 -C0 -P0 ) -FN1 -FC8000 -FD20000000 -FF0STM32H7x_2048 -FL0200000 -FS08000000 -FP0($$Device:STM32H743IITx$CMSIS\Flash\STM32H7x_2048.FLM)</Name>
         </SetRegEntry>
@@ -129,13 +144,21 @@
         </SetRegEntry>
       </TargetDriverDllRegistry>
       <Breakpoint/>
+      <MemoryWindow1>
+        <Mm>
+          <WinNumber>1</WinNumber>
+          <SubType>0</SubType>
+          <ItemText>0x24029CF0</ItemText>
+          <AccSizeX>0</AccSizeX>
+        </Mm>
+      </MemoryWindow1>
       <Tracepoint>
         <THDelay>0</THDelay>
       </Tracepoint>
       <DebugFlag>
         <trace>0</trace>
         <periodic>1</periodic>
-        <aLwin>0</aLwin>
+        <aLwin>1</aLwin>
         <aCover>0</aCover>
         <aSer1>0</aSer1>
         <aSer2>0</aSer2>
@@ -2822,8 +2845,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\..\Middlewares\Wmap_lib\StateMechine\TaskWorkHandle.c</PathWithFileName>
-      <FilenameWithoutPath>TaskWorkHandle.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\Middlewares\Wmap_lib\StateMechine\TaskSingleWork.c</PathWithFileName>
+      <FilenameWithoutPath>TaskSingleWork.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -2834,8 +2857,8 @@
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
-      <PathWithFileName>..\..\User_pro\controller\TaskSingleWork.c</PathWithFileName>
-      <FilenameWithoutPath>TaskSingleWork.c</FilenameWithoutPath>
+      <PathWithFileName>..\..\Middlewares\Wmap_lib\StateMechine\TaskWorkHandle.c</PathWithFileName>
+      <FilenameWithoutPath>TaskWorkHandle.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -8099,18 +8122,6 @@
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
-    <File>
-      <GroupNumber>39</GroupNumber>
-      <FileNumber>635</FileNumber>
-      <FileType>1</FileType>
-      <tvExp>0</tvExp>
-      <tvExpOptDlg>0</tvExpOptDlg>
-      <bDave2>0</bDave2>
-      <PathWithFileName>..\..\User_pro\communication\Comu485DataFun.c</PathWithFileName>
-      <FilenameWithoutPath>Comu485DataFun.c</FilenameWithoutPath>
-      <RteFlg>0</RteFlg>
-      <bShared>0</bShared>
-    </File>
   </Group>
 
   <Group>
@@ -8121,7 +8132,7 @@
     <RteFlg>0</RteFlg>
     <File>
       <GroupNumber>40</GroupNumber>
-      <FileNumber>636</FileNumber>
+      <FileNumber>635</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8133,7 +8144,7 @@
     </File>
     <File>
       <GroupNumber>40</GroupNumber>
-      <FileNumber>637</FileNumber>
+      <FileNumber>636</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8145,7 +8156,7 @@
     </File>
     <File>
       <GroupNumber>40</GroupNumber>
-      <FileNumber>638</FileNumber>
+      <FileNumber>637</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8157,7 +8168,7 @@
     </File>
     <File>
       <GroupNumber>40</GroupNumber>
-      <FileNumber>639</FileNumber>
+      <FileNumber>638</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8169,7 +8180,7 @@
     </File>
     <File>
       <GroupNumber>40</GroupNumber>
-      <FileNumber>640</FileNumber>
+      <FileNumber>639</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8181,7 +8192,7 @@
     </File>
     <File>
       <GroupNumber>40</GroupNumber>
-      <FileNumber>641</FileNumber>
+      <FileNumber>640</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8201,7 +8212,7 @@
     <RteFlg>0</RteFlg>
     <File>
       <GroupNumber>41</GroupNumber>
-      <FileNumber>642</FileNumber>
+      <FileNumber>641</FileNumber>
       <FileType>5</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8221,7 +8232,7 @@
     <RteFlg>0</RteFlg>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>643</FileNumber>
+      <FileNumber>642</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8233,7 +8244,7 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>644</FileNumber>
+      <FileNumber>643</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8245,7 +8256,7 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>645</FileNumber>
+      <FileNumber>644</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8257,7 +8268,7 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>646</FileNumber>
+      <FileNumber>645</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8269,7 +8280,7 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>647</FileNumber>
+      <FileNumber>646</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8281,7 +8292,7 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>648</FileNumber>
+      <FileNumber>647</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8293,7 +8304,7 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>649</FileNumber>
+      <FileNumber>648</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8305,7 +8316,7 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>650</FileNumber>
+      <FileNumber>649</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8317,7 +8328,7 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>651</FileNumber>
+      <FileNumber>650</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8329,7 +8340,7 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>652</FileNumber>
+      <FileNumber>651</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8341,7 +8352,7 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>653</FileNumber>
+      <FileNumber>652</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8353,7 +8364,7 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>654</FileNumber>
+      <FileNumber>653</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8365,7 +8376,7 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>655</FileNumber>
+      <FileNumber>654</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8377,7 +8388,7 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>656</FileNumber>
+      <FileNumber>655</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8389,7 +8400,7 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>657</FileNumber>
+      <FileNumber>656</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8401,13 +8412,37 @@
     </File>
     <File>
       <GroupNumber>42</GroupNumber>
-      <FileNumber>658</FileNumber>
+      <FileNumber>657</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
       <bDave2>0</bDave2>
       <PathWithFileName>..\..\User_pro\service\MiddleTransferFun.c</PathWithFileName>
       <FilenameWithoutPath>MiddleTransferFun.c</FilenameWithoutPath>
+      <RteFlg>0</RteFlg>
+      <bShared>0</bShared>
+    </File>
+    <File>
+      <GroupNumber>42</GroupNumber>
+      <FileNumber>658</FileNumber>
+      <FileType>1</FileType>
+      <tvExp>0</tvExp>
+      <tvExpOptDlg>0</tvExpOptDlg>
+      <bDave2>0</bDave2>
+      <PathWithFileName>..\..\User_pro\service\Com485Dis.c</PathWithFileName>
+      <FilenameWithoutPath>Com485Dis.c</FilenameWithoutPath>
+      <RteFlg>0</RteFlg>
+      <bShared>0</bShared>
+    </File>
+    <File>
+      <GroupNumber>42</GroupNumber>
+      <FileNumber>659</FileNumber>
+      <FileType>1</FileType>
+      <tvExp>0</tvExp>
+      <tvExpOptDlg>0</tvExpOptDlg>
+      <bDave2>0</bDave2>
+      <PathWithFileName>..\..\User_pro\service\Comu485DataFun.c</PathWithFileName>
+      <FilenameWithoutPath>Comu485DataFun.c</FilenameWithoutPath>
       <RteFlg>0</RteFlg>
       <bShared>0</bShared>
     </File>
@@ -8421,7 +8456,7 @@
     <RteFlg>0</RteFlg>
     <File>
       <GroupNumber>43</GroupNumber>
-      <FileNumber>659</FileNumber>
+      <FileNumber>660</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8433,7 +8468,7 @@
     </File>
     <File>
       <GroupNumber>43</GroupNumber>
-      <FileNumber>660</FileNumber>
+      <FileNumber>661</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8445,7 +8480,7 @@
     </File>
     <File>
       <GroupNumber>43</GroupNumber>
-      <FileNumber>661</FileNumber>
+      <FileNumber>662</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8465,7 +8500,7 @@
     <RteFlg>0</RteFlg>
     <File>
       <GroupNumber>44</GroupNumber>
-      <FileNumber>662</FileNumber>
+      <FileNumber>663</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8477,7 +8512,7 @@
     </File>
     <File>
       <GroupNumber>44</GroupNumber>
-      <FileNumber>663</FileNumber>
+      <FileNumber>664</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8489,7 +8524,7 @@
     </File>
     <File>
       <GroupNumber>44</GroupNumber>
-      <FileNumber>664</FileNumber>
+      <FileNumber>665</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>
@@ -8501,7 +8536,7 @@
     </File>
     <File>
       <GroupNumber>44</GroupNumber>
-      <FileNumber>665</FileNumber>
+      <FileNumber>666</FileNumber>
       <FileType>1</FileType>
       <tvExp>0</tvExp>
       <tvExpOptDlg>0</tvExpOptDlg>

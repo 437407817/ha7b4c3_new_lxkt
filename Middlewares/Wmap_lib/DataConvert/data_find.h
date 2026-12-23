@@ -15,7 +15,7 @@
 
 
 
-
+uint8_t findLowestSetBit(uint16_t value);
 uint8_t findHighestSetBit(uint8_t value) ;
 
 

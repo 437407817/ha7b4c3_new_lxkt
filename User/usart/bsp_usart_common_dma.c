@@ -46,28 +46,28 @@ DMA_HandleTypeDef hdma_usartx_COM06_rx;
 DMA_HandleTypeDef hdma_usartx_COM06_tx;
 //extern UART_HandleTypeDef huart_DMA_Handle;
 
-static uint8_t COM01_ringBuf[MAX_RING_BUFF_COM01_SIZE];
-static uint8_t COM01_rcvBuf[MAX_BUF_COM01_R_SIZE];
+__ALIGNED(32) static uint8_t COM01_ringBuf[MAX_RING_BUFF_COM01_SIZE];
+__ALIGNED(32) static uint8_t COM01_rcvBuf[MAX_BUF_COM01_R_SIZE];
 STR_RCV_DMA_que_data RcvDmaQue_COM01_Data={0};
 
 
-static uint8_t COM02_ringBuf[MAX_RING_BUFF_COM02_SIZE];
-static uint8_t COM02_rcvBuf[MAX_BUF_COM02_R_SIZE];
+__ALIGNED(32) static uint8_t COM02_ringBuf[MAX_RING_BUFF_COM02_SIZE];
+__ALIGNED(32) static uint8_t COM02_rcvBuf[MAX_BUF_COM02_R_SIZE];
 STR_RCV_DMA_que_data RcvDmaQue_COM02_Data={0};
 
 
-static uint8_t COM03_ringBuf[MAX_RING_BUFF_COM03_SIZE];
-static uint8_t COM03_rcvBuf[MAX_BUF_COM03_R_SIZE];
+__ALIGNED(32) static uint8_t COM03_ringBuf[MAX_RING_BUFF_COM03_SIZE];
+__ALIGNED(32) static uint8_t COM03_rcvBuf[MAX_BUF_COM03_R_SIZE];
 STR_RCV_DMA_que_data RcvDmaQue_COM03_Data={0};
 
 
-static uint8_t COM04_ringBuf[MAX_RING_BUFF_COM04_SIZE];
-static uint8_t COM04_rcvBuf[MAX_BUF_COM04_R_SIZE];
+__ALIGNED(32) static uint8_t COM04_ringBuf[MAX_RING_BUFF_COM04_SIZE];
+__ALIGNED(32) static uint8_t COM04_rcvBuf[MAX_BUF_COM04_R_SIZE];
 STR_RCV_DMA_que_data RcvDmaQue_COM04_Data={0};
 
 
-static uint8_t COM05_ringBuf[MAX_RING_BUFF_COM05_SIZE];
-static uint8_t COM05_rcvBuf[MAX_BUF_COM05_R_SIZE];
+__ALIGNED(32) static uint8_t COM05_ringBuf[MAX_RING_BUFF_COM05_SIZE];
+__ALIGNED(32) static uint8_t COM05_rcvBuf[MAX_BUF_COM05_R_SIZE];
 STR_RCV_DMA_que_data RcvDmaQue_COM05_Data={0};
 
 
@@ -76,7 +76,12 @@ __ALIGNED(32) static uint8_t COM06_rcvBuf[MAX_BUF_COM06_R_SIZE];
 STR_RCV_DMA_que_data RcvDmaQue_COM06_Data={0};
 
 
-
+__ALIGNED(32) static uint8_t s_com01TxBuf[q_QUEUE_NODE_DATA_LEN_GROUP_1];
+__ALIGNED(32) static uint8_t s_com02TxBuf[q_QUEUE_NODE_DATA_LEN_GROUP_2];
+__ALIGNED(32) static uint8_t s_com03TxBuf[q_QUEUE_NODE_DATA_LEN_GROUP_3];
+__ALIGNED(32) static uint8_t s_com04TxBuf[q_QUEUE_NODE_DATA_LEN_GROUP_4];
+__ALIGNED(32) static uint8_t s_com05TxBuf[q_QUEUE_NODE_DATA_LEN_GROUP_5];
+__ALIGNED(32) static uint8_t s_com06TxBuf[q_QUEUE_NODE_DATA_LEN_GROUP_6]; /* 可按需改成宏或更大值，装得下 184 字节即可 */
 
 
 
@@ -111,7 +116,8 @@ static void UartDmaTxComplete_COMMON_COM01_485SwitchRx(void)
 
 
 str_DMA_usart_send GV_usartdmaCOMMON_COM01_Send = {
-    .send_data = {0},  // 数组初始化为全0（字符串结束符+无效数据清0）
+		.send_data = s_com01TxBuf,
+    .send_buf_max_len = sizeof(s_com01TxBuf),
     .uart_tx_justSaveOver = 0,  // 初始化为未保存完成
     .uart_tx_thisdatas_sendover = 0,      // 初始化为未发送完成
     .read_out_len = 0,          // 初始读取长度为0
@@ -136,7 +142,8 @@ static void UartDmaTxComplete_COMMON_COM02_485SwitchRx(void)
 }
 
 str_DMA_usart_send GV_usartdmaCOMMON_COM02_Send = {
-    .send_data = {0},  // 数组初始化为全0（字符串结束符+无效数据清0）
+    		.send_data = s_com02TxBuf,
+    .send_buf_max_len = sizeof(s_com02TxBuf),
     .uart_tx_justSaveOver = 0,  // 初始化为未保存完成
     .uart_tx_thisdatas_sendover = 0,      // 初始化为未发送完成
     .read_out_len = 0,          // 初始读取长度为0
@@ -157,7 +164,8 @@ static void UartDmaTxComplete_COMMON_COM03_485SwitchRx(void)
 	COMMON_COM03_RS485_ENTER_RX;   //DE/RE拉低，进入接收模式
 }
 str_DMA_usart_send GV_usartdmaCOMMON_COM03_Send = {
-    .send_data = {0},  // 数组初始化为全0（字符串结束符+无效数据清0）
+		.send_data = s_com03TxBuf,
+    .send_buf_max_len = sizeof(s_com03TxBuf),
     .uart_tx_justSaveOver = 0,  // 初始化为未保存完成
     .uart_tx_thisdatas_sendover = 0,      // 初始化为未发送完成
     .read_out_len = 0,          // 初始读取长度为0
@@ -178,7 +186,8 @@ static void UartDmaTxComplete_COMMON_COM04_485SwitchRx(void)
 	COMMON_COM04_RS485_ENTER_RX;   //DE/RE拉低，进入接收模式
 }
 str_DMA_usart_send GV_usartdmaCOMMON_COM04_Send = {
-    .send_data = {0},  // 数组初始化为全0（字符串结束符+无效数据清0）
+		.send_data = s_com04TxBuf,
+    .send_buf_max_len = sizeof(s_com04TxBuf),
     .uart_tx_justSaveOver = 0,  // 初始化为未保存完成
     .uart_tx_thisdatas_sendover = 0,      // 初始化为未发送完成
     .read_out_len = 0,          // 初始读取长度为0
@@ -199,7 +208,8 @@ static void UartDmaTxComplete_COMMON_COM05_485SwitchRx(void)
 	COMMON_COM05_RS485_ENTER_RX;   //DE/RE拉低，进入接收模式
 }
 str_DMA_usart_send GV_usartdmaCOMMON_COM05_Send = {
-    .send_data = {0},  // 数组初始化为全0（字符串结束符+无效数据清0）
+		.send_data = s_com05TxBuf,
+    .send_buf_max_len = sizeof(s_com05TxBuf),
     .uart_tx_justSaveOver = 0,  // 初始化为未保存完成
     .uart_tx_thisdatas_sendover = 0,      // 初始化为未发送完成
     .read_out_len = 0,          // 初始读取长度为0
@@ -214,7 +224,8 @@ str_DMA_usart_send GV_usartdmaCOMMON_COM05_Send = {
 
 
 str_DMA_usart_send GV_usartdmaCOMMON_COM06_Send = {
-    .send_data = {0},  // 数组初始化为全0（字符串结束符+无效数据清0）
+		.send_data = s_com06TxBuf,
+    .send_buf_max_len = sizeof(s_com06TxBuf),
     .uart_tx_justSaveOver = 0,  // 初始化为未保存完成
     .uart_tx_thisdatas_sendover = 0,      // 初始化为未发送完成
     .read_out_len = 0,          // 初始读取长度为0
@@ -590,21 +601,60 @@ void USART_TX_RX_DMA_COMMON_Config(UART_HandleTypeDef* uartHandle,
 
         //❗❗❗ QueueInit不再使用结构体内部旧数组，使用外部传进来pExtRingBuf
         QueueInit(queue, pExtRingBuf, ringBufSize);
+// Debug code snippet before cache call
+SYSTEM_DEBUG("pExtDmaRcvBuf=%p  dmaRcvBufSize=%u\r\n", pExtDmaRcvBuf, (unsigned)dmaRcvBufSize);
+if(((uint32_t)pExtDmaRcvBuf & 31U) != 0U)
+{
+    SYSTEM_DEBUG("!!!Address NOT 32‑byte aligned!!!\r\n");
+}
 
-        SCB_CleanInvalidateDCache_by_Addr((uint32_t *)pExtDmaRcvBuf, dmaRcvBufSize);
+//uint32_t addr = (uint32_t)pExtDmaRcvBuf;
+//if(addr >= 0x24000000U && addr < 0x2407FFFFU)
+//{
+//    SYSTEM_DEBUG("Memory region: D1-SRAM (cacheable)\r\n");
+//}
+//else if(addr >= 0x30000000U && addr < 0x3004FFFFU)
+//{
+//    SYSTEM_DEBUG("Memory region: D2-SRAM (cacheable)\r\n");
+//}
+//else if(addr >= 0x00000000U && addr < 0x0001FFFFU)
+//{
+//    SYSTEM_DEBUG("Memory region: ITCM — ERROR! Cannot call cache functions!\r\n");
+//}
+//else if(addr >= 0x20000000U && addr < 0x2001FFFFU)
+//{
+//    SYSTEM_DEBUG("Memory region: DTCM — ERROR! Cannot call cache functions!\r\n");
+//}
+//else
+//{
+//    SYSTEM_DEBUG("Memory region: unknown / peripheral address — WARNING\r\n");
+//}
+
+
+
+//        SCB_CleanInvalidateDCache_by_Addr((uint32_t *)pExtDmaRcvBuf, dmaRcvBufSize);
+		SYSTEM_DEBUG("!!!  1 !!!\r\n");
         HAL_UART_Receive_DMA(uartHandle, pExtDmaRcvBuf, dmaRcvBufSize);
+		SYSTEM_DEBUG("!!!  2 !!!\r\n");
         memset(pExtDmaRcvBuf, 0, dmaRcvBufSize);
-
+SYSTEM_DEBUG("!!!  3 !!!\r\n");
         __HAL_UART_CLEAR_IDLEFLAG(uartHandle);
+			SYSTEM_DEBUG("!!!  4 !!!\r\n");
         volatile uint32_t temp_isr = uartHandle->Instance->ISR;
         (void)temp_isr;
         volatile uint32_t temp_rdr = uartHandle->Instance->RDR;
         (void)temp_rdr;
+				
         __HAL_UART_CLEAR_FLAG(uartHandle, UART_FLAG_RXNE);
         __HAL_UART_ENABLE_IT(uartHandle, UART_IT_IDLE);
+
         HAL_NVIC_SetPriority(usartIrq, 3, 0);
         HAL_NVIC_EnableIRQ(usartIrq);
-        HAL_Delay(1);
+
+SYSTEM_DEBUG("!!!  6 !!!\r\n");
+//        HAL_Delay(1);
+				
+SYSTEM_DEBUG("!!!  7 !!!\r\n");
     }
 }
 
@@ -620,10 +670,215 @@ static void RcvDmaQue_SetBuf(STR_RCV_DMA_que_data *pQue,
     QueueInit(&pQue->g_uartRingBuf, ringBuf, ringSize);
 }
 
+void USART_COMMON_TX_RX_DMA_ConfigALL(void)
+{
+//    SYSTEM_DEBUG("DMA_ALL: start\n");
+    USARTx_COMMON_DMA_Init();
+//    SYSTEM_DEBUG("DMA_ALL: DMA_Init over\n");
 
+#if USE_COM01_COM485_FUN && USE_UART_COMMON_COM01_DMA
+//    SYSTEM_DEBUG("DMA_ALL: COM01 start\n");
+    RcvDmaQue_SetBuf(&RcvDmaQue_COM01_Data, COM01_ringBuf, MAX_RING_BUFF_COM01_SIZE, COM01_rcvBuf, MAX_BUF_COM01_R_SIZE);
+    USART_TX_RX_DMA_COMMON_Config(
+        COM01_com485Inst.huart_handle,
+        DMA_COM01_STREAMx_TX,
+        DMA_COM01_STREAM_IRQ_TX,
+        DMA_COM01_REQUEST_USART_TX,
+        &hdma_usartx_COM01_tx,
+        USE_UART_COMMON_COM01_DMA_TX,
+        DMA_COM01_STREAMx_RX,
+        DMA_COM01_STREAM_IRQ_RX,
+        DMA_COM01_REQUEST_USART_RX,
+        &hdma_usartx_COM01_rx,
+        USE_UART_COMMON_COM01_DMA_RX,
+        USARTx_DMA_COM01_IRQ,
+        COM01_ringBuf,
+        MAX_RING_BUFF_COM01_SIZE,
+        COM01_rcvBuf,
+        MAX_BUF_COM01_R_SIZE,
+        &RcvDmaQue_COM01_Data.g_uartRingBuf,
+        &RcvDmaQue_COM01_Data
+    );
+//    SYSTEM_DEBUG("DMA_ALL: COM01 over\n");
+#endif
+
+#if USE_COM02_COM485_FUN && USE_UART_COMMON_COM02_DMA
+//    SYSTEM_DEBUG("DMA_ALL: COM02 start\n");
+    RcvDmaQue_SetBuf(&RcvDmaQue_COM02_Data, COM02_ringBuf, MAX_RING_BUFF_COM02_SIZE, COM02_rcvBuf, MAX_BUF_COM02_R_SIZE);
+    USART_TX_RX_DMA_COMMON_Config(
+        COM02_com485Inst.huart_handle,
+        DMA_COM02_STREAMx_TX,
+        DMA_COM02_STREAM_IRQ_TX,
+        DMA_COM02_REQUEST_USART_TX,
+        &hdma_usartx_COM02_tx,
+        USE_UART_COMMON_COM02_DMA_TX,
+        DMA_COM02_STREAMx_RX,
+        DMA_COM02_STREAM_IRQ_RX,
+        DMA_COM02_REQUEST_USART_RX,
+        &hdma_usartx_COM02_rx,
+        USE_UART_COMMON_COM02_DMA_RX,
+        USARTx_DMA_COM02_IRQ,
+        COM02_ringBuf,
+        MAX_RING_BUFF_COM02_SIZE,
+        COM02_rcvBuf,
+        MAX_BUF_COM02_R_SIZE,
+        &RcvDmaQue_COM02_Data.g_uartRingBuf,
+        &RcvDmaQue_COM02_Data
+    );
+//    SYSTEM_DEBUG("DMA_ALL: COM02 over\n");
+#endif
+
+#if USE_COM03_COM485_FUN && USE_UART_COMMON_COM03_DMA
+//    SYSTEM_DEBUG("DMA_ALL: COM03 start\n");
+    RcvDmaQue_SetBuf(&RcvDmaQue_COM03_Data, COM03_ringBuf, MAX_RING_BUFF_COM03_SIZE, COM03_rcvBuf, MAX_BUF_COM03_R_SIZE);
+    USART_TX_RX_DMA_COMMON_Config(
+        COM03_com485Inst.huart_handle,
+        DMA_COM03_STREAMx_TX,
+        DMA_COM03_STREAM_IRQ_TX,
+        DMA_COM03_REQUEST_USART_TX,
+        &hdma_usartx_COM03_tx,
+        USE_UART_COMMON_COM03_DMA_TX,
+        DMA_COM03_STREAMx_RX,
+        DMA_COM03_STREAM_IRQ_RX,
+        DMA_COM03_REQUEST_USART_RX,
+        &hdma_usartx_COM03_rx,
+        USE_UART_COMMON_COM03_DMA_RX,
+        USARTx_DMA_COM03_IRQ,
+        COM03_ringBuf,
+        MAX_RING_BUFF_COM03_SIZE,
+        COM03_rcvBuf,
+        MAX_BUF_COM03_R_SIZE,
+        &RcvDmaQue_COM03_Data.g_uartRingBuf,
+        &RcvDmaQue_COM03_Data
+    );
+//    SYSTEM_DEBUG("DMA_ALL: COM03 over\n");
+#endif
+
+#if USE_COM04_COM485_FUN && USE_UART_COMMON_COM04_DMA
+//    SYSTEM_DEBUG("DMA_ALL: COM04 start\n");
+    RcvDmaQue_SetBuf(&RcvDmaQue_COM04_Data, COM04_ringBuf, MAX_RING_BUFF_COM04_SIZE, COM04_rcvBuf, MAX_BUF_COM04_R_SIZE);
+    USART_TX_RX_DMA_COMMON_Config(
+        COM04_com485Inst.huart_handle,
+        DMA_COM04_STREAMx_TX,
+        DMA_COM04_STREAM_IRQ_TX,
+        DMA_COM04_REQUEST_USART_TX,
+        &hdma_usartx_COM04_tx,
+        USE_UART_COMMON_COM04_DMA_TX,
+        DMA_COM04_STREAMx_RX,
+        DMA_COM04_STREAM_IRQ_RX,
+        DMA_COM04_REQUEST_USART_RX,
+        &hdma_usartx_COM04_rx,
+        USE_UART_COMMON_COM04_DMA_RX,
+        USARTx_DMA_COM04_IRQ,
+        COM04_ringBuf,
+        MAX_RING_BUFF_COM04_SIZE,
+        COM04_rcvBuf,
+        MAX_BUF_COM04_R_SIZE,
+        &RcvDmaQue_COM04_Data.g_uartRingBuf,
+        &RcvDmaQue_COM04_Data
+    );
+//    SYSTEM_DEBUG("DMA_ALL: COM04 over\n");
+#endif
+
+#if USE_COM05_COM485_FUN && USE_UART_COMMON_COM05_DMA
+//    SYSTEM_DEBUG("DMA_ALL: COM05 start\n");
+    RcvDmaQue_SetBuf(&RcvDmaQue_COM05_Data, COM05_ringBuf, MAX_RING_BUFF_COM05_SIZE, COM05_rcvBuf, MAX_BUF_COM05_R_SIZE);
+    USART_TX_RX_DMA_COMMON_Config(
+        COM05_com485Inst.huart_handle,
+        DMA_COM05_STREAMx_TX,
+        DMA_COM05_STREAM_IRQ_TX,
+        DMA_COM05_REQUEST_USART_TX,
+        &hdma_usartx_COM05_tx,
+        USE_UART_COMMON_COM05_DMA_TX,
+        DMA_COM05_STREAMx_RX,
+        DMA_COM05_STREAM_IRQ_RX,
+        DMA_COM05_REQUEST_USART_RX,
+        &hdma_usartx_COM05_rx,
+        USE_UART_COMMON_COM05_DMA_RX,
+        USARTx_DMA_COM05_IRQ,
+        COM05_ringBuf,
+        MAX_RING_BUFF_COM05_SIZE,
+        COM05_rcvBuf,
+        MAX_BUF_COM05_R_SIZE,
+        &RcvDmaQue_COM05_Data.g_uartRingBuf,
+        &RcvDmaQue_COM05_Data
+    );
+//    SYSTEM_DEBUG("DMA_ALL: COM05 over\n");
+#endif
+
+//#if USE_COM06_COM485_FUN && USE_UART_COMMON_COM06_DMA
+//    SYSTEM_DEBUG("DMA_ALL: COM06 start\n");
+//    RcvDmaQue_SetBuf(&RcvDmaQue_COM06_Data, COM06_ringBuf, MAX_RING_BUFF_COM06_SIZE, COM06_rcvBuf, MAX_BUF_COM06_R_SIZE);
+//    USART_TX_RX_DMA_COMMON_Config(
+//        COM06_com485Inst.huart_handle,
+//        DMA_COM06_STREAMx_TX,
+//        DMA_COM06_STREAM_IRQ_TX,
+//        DMA_COM06_REQUEST_USART_TX,
+//        &hdma_usartx_COM06_tx,
+//        USE_UART_COMMON_COM06_DMA_TX,
+//        DMA_COM06_STREAMx_RX,
+//        DMA_COM06_STREAM_IRQ_RX,
+//        DMA_COM06_REQUEST_USART_RX,
+//        &hdma_usartx_COM06_rx,
+//        USE_UART_COMMON_COM06_DMA_RX,
+//        USARTx_DMA_COM06_IRQ,
+//        COM06_ringBuf,
+//        MAX_RING_BUFF_COM06_SIZE,
+//        COM06_rcvBuf,
+//        MAX_BUF_COM06_R_SIZE,
+//        &RcvDmaQue_COM06_Data.g_uartRingBuf,
+//        &RcvDmaQue_COM06_Data
+//    );
+//    SYSTEM_DEBUG("DMA_ALL: COM06 over\n");
+//#endif
+#if USE_COM06_COM485_FUN && USE_UART_COMMON_COM06_DMA
+    SYSTEM_DEBUG("DMA_ALL: COM06 start, huart=%p, rsz=%u, ring=%u\n",
+                 COM06_com485Inst.huart_handle,
+                 (unsigned)MAX_BUF_COM06_R_SIZE,
+                 (unsigned)MAX_RING_BUFF_COM06_SIZE);
+
+    RcvDmaQue_SetBuf(&RcvDmaQue_COM06_Data, COM06_ringBuf, MAX_RING_BUFF_COM06_SIZE, COM06_rcvBuf, MAX_BUF_COM06_R_SIZE);
+    SYSTEM_DEBUG("DMA_ALL: COM06 SetBuf ok\n");
+
+    if ((COM06_com485Inst.huart_handle != NULL) && (COM06_com485Inst.huart_handle->Instance != NULL))
+    {
+			SYSTEM_DEBUG("DMA_ALL: COM06 SetBuf ok2\n");
+        USART_TX_RX_DMA_COMMON_Config(
+            COM06_com485Inst.huart_handle,
+            DMA_COM06_STREAMx_TX,
+            DMA_COM06_STREAM_IRQ_TX,
+            DMA_COM06_REQUEST_USART_TX,
+            &hdma_usartx_COM06_tx,
+            USE_UART_COMMON_COM06_DMA_TX,
+            DMA_COM06_STREAMx_RX,
+            DMA_COM06_STREAM_IRQ_RX,
+            DMA_COM06_REQUEST_USART_RX,
+            &hdma_usartx_COM06_rx,
+            USE_UART_COMMON_COM06_DMA_RX,
+            USARTx_DMA_COM06_IRQ,
+            COM06_ringBuf,
+            MAX_RING_BUFF_COM06_SIZE,
+            COM06_rcvBuf,
+            MAX_BUF_COM06_R_SIZE,
+            &RcvDmaQue_COM06_Data.g_uartRingBuf,
+            &RcvDmaQue_COM06_Data
+        );
+				SYSTEM_DEBUG("DMA_ALL: COM06 SetBuf ok3\n");
+    }
+    else
+    {
+        SYSTEM_DEBUG("DMA_ALL: COM06 huart NULL!\n");
+    }
+
+    SYSTEM_DEBUG("DMA_ALL: COM06 over\n");
+#endif
+    SYSTEM_DEBUG("DMA_ALL: before TX_GROUPED_BUFF_init\n");
+    P_queue_init_COMMON_TX_GROUPED_BUFF_dma();
+    SYSTEM_DEBUG("DMA_ALL: all over\n");
+}
 ///FIRST-----------------------
 
-void USART_COMMON_TX_RX_DMA_ConfigALL(void){
+void USART_COMMON_TX_RX_DMA_ConfigALL2(void){
 	
 	
 	USARTx_COMMON_DMA_Init();
@@ -919,17 +1174,163 @@ void Usart_SendDMA_COMMON_SaveFun(str_DMA_usart_send *pDmaSendCtrl,
 
 
 
+void Usart_SendDMA_COMMON_SendFun(str_DMA_usart_send *pDmaSendCtrl,
+                                  Q_QueueBuffer *pTxQueue,
+                                  UART_HandleTypeDef *huart_x)
+{
+    if (pDmaSendCtrl == NULL || pTxQueue == NULL || huart_x == NULL)
+    {
+        return;
+    }
+
+    if (pDmaSendCtrl->send_data == NULL || pDmaSendCtrl->send_buf_max_len == 0U)
+    {
+        return;
+    }
+
+    pDmaSendCtrl->current_time = HAL_GetTick();
+
+    if (pDmaSendCtrl->uart_tx_justSaveOver == 1
+        || pDmaSendCtrl->uart_tx_thisdatas_sendover == 1
+        || (pDmaSendCtrl->current_time - pDmaSendCtrl->last_tx_complete_time > pDmaSendCtrl->complete_timeout))
+    {
+        if (pDmaSendCtrl->current_time - pDmaSendCtrl->last_tx_complete_time > pDmaSendCtrl->complete_timeout)
+        {
+            pDmaSendCtrl->uart_tx_justSaveOver = 0;
+#if DEBUG_DmaUsartPrint
+            SYSTEM_DEBUG("over time ==:%d\n", pDmaSendCtrl->current_time - pDmaSendCtrl->last_tx_complete_time);
+#endif
+        }
+
+        pDmaSendCtrl->daret = p_pop_data_from_queue2(pTxQueue,
+                                                     (char *)pDmaSendCtrl->send_data,
+                                                     pDmaSendCtrl->send_buf_max_len,
+                                                     &pDmaSendCtrl->read_out_len);
+
+        if (pDmaSendCtrl->daret == 0)
+        {
+            pDmaSendCtrl->uart_tx_thisdatas_sendover = 0;
+
+            //========发送前回调：启动DMA发送之前执行========
+            if (pDmaSendCtrl->pTxPreStartCallback != NULL)
+            {
+                pDmaSendCtrl->pTxPreStartCallback();
+            }
+
+            if (pDmaSendCtrl->read_out_len > 0U)
+            {
+                uint32_t alignedAddr = ((uint32_t)pDmaSendCtrl->send_data) & ~31UL;
+                uint32_t offset      = ((uint32_t)pDmaSendCtrl->send_data) - alignedAddr;
+                int32_t  alignedSize = (int32_t)(((uint32_t)pDmaSendCtrl->read_out_len + offset + 31UL) & ~31UL);
+
+                SCB_CleanDCache_by_Addr((uint32_t *)alignedAddr, alignedSize);
+                HAL_UART_Transmit_DMA(huart_x, pDmaSendCtrl->send_data, pDmaSendCtrl->read_out_len);
+            }
+            else
+            {
+                pDmaSendCtrl->uart_tx_alldatas_sendfinish = 1;
+            }
+        }
+        else if (pDmaSendCtrl->daret == 1)
+        {
+#if DEBUG_DmaUsartPrint
+            SYSTEM_DEBUG("empty data %d %d %d\n",
+                         pDmaSendCtrl->current_time,
+                         pDmaSendCtrl->last_tx_complete_time,
+                         pDmaSendCtrl->uart_tx_thisdatas_sendover);
+#endif
+            pDmaSendCtrl->complete_timeout = TX_WAITTING_TIMEOUT;
+            pDmaSendCtrl->uart_tx_thisdatas_sendover = 0;
+        }
+        else if (pDmaSendCtrl->daret == 2)
+        {
+#if DEBUG_DmaUsartPrint
+            SYSTEM_DEBUG("butter too small,cant receive data\n");
+#endif
+        }
+
+        pDmaSendCtrl->last_tx_complete_time = HAL_GetTick();
+    }
+}
 
 
 
+void Usart_SendDMA_COMMON_SendFun3xxx(str_DMA_usart_send *pDmaSendCtrl,
+                                  Q_QueueBuffer *pTxQueue,
+                                  UART_HandleTypeDef *huart_x)
+{
+    if (pDmaSendCtrl == NULL || pTxQueue == NULL || huart_x == NULL)
+    {
+        return;
+    }
 
+    if (pDmaSendCtrl->send_data == NULL || pDmaSendCtrl->send_buf_max_len == 0U)
+    {
+        return;
+    }
+
+    pDmaSendCtrl->current_time = HAL_GetTick();
+
+    if (pDmaSendCtrl->uart_tx_justSaveOver == 1
+        || pDmaSendCtrl->uart_tx_thisdatas_sendover == 1
+        || (pDmaSendCtrl->current_time - pDmaSendCtrl->last_tx_complete_time > pDmaSendCtrl->complete_timeout))
+    {
+        if (pDmaSendCtrl->current_time - pDmaSendCtrl->last_tx_complete_time > pDmaSendCtrl->complete_timeout)
+        {
+            pDmaSendCtrl->uart_tx_justSaveOver = 0;
+#if DEBUG_DmaUsartPrint
+            SYSTEM_DEBUG("over time ==:%d\n", pDmaSendCtrl->current_time - pDmaSendCtrl->last_tx_complete_time);
+#endif
+        }
+
+        pDmaSendCtrl->daret = p_pop_data_from_queue2(pTxQueue,
+                                                     (char *)pDmaSendCtrl->send_data,
+                                                     pDmaSendCtrl->send_buf_max_len,
+                                                     &pDmaSendCtrl->read_out_len);
+
+        if (pDmaSendCtrl->daret == 0)
+        {
+            pDmaSendCtrl->uart_tx_thisdatas_sendover = 0;
+            if (pDmaSendCtrl->pTxPreStartCallback != NULL)
+            {
+                pDmaSendCtrl->pTxPreStartCallback();
+            }
+            SCB_CleanDCache_by_Addr((uint32_t *)pDmaSendCtrl->send_data, pDmaSendCtrl->read_out_len);
+            HAL_UART_Transmit_DMA(huart_x, pDmaSendCtrl->send_data, pDmaSendCtrl->read_out_len);
+
+            if (pDmaSendCtrl->read_out_len == 0)
+            {
+                pDmaSendCtrl->uart_tx_alldatas_sendfinish = 1;
+            }
+        }
+        else if (pDmaSendCtrl->daret == 1)
+        {
+#if DEBUG_DmaUsartPrint
+            SYSTEM_DEBUG("empty data %d %d %d\n",
+                         pDmaSendCtrl->current_time,
+                         pDmaSendCtrl->last_tx_complete_time,
+                         pDmaSendCtrl->uart_tx_thisdatas_sendover);
+#endif
+            pDmaSendCtrl->complete_timeout = TX_WAITTING_TIMEOUT;
+            pDmaSendCtrl->uart_tx_thisdatas_sendover = 0;
+        }
+        else if (pDmaSendCtrl->daret == 2)
+        {
+#if DEBUG_DmaUsartPrint
+            SYSTEM_DEBUG("butter too small,cant receive data\n");
+#endif
+        }
+
+        pDmaSendCtrl->last_tx_complete_time = HAL_GetTick();
+    }
+}
 /**
  * @brief DMA发送：从队列取出数据调用HAL_UART_Transmit_DMA发送
  * @param huart_x: 串口句柄
  * @param pDmaSendCtrl: 发送控制结构体指针
  * @param pTxQueue: 发送队列指针 Q_QueueBuffer*
  */
-void Usart_SendDMA_COMMON_SendFun(str_DMA_usart_send *pDmaSendCtrl,
+void Usart_SendDMA_COMMON_SendFun2xxx(str_DMA_usart_send *pDmaSendCtrl,
                            Q_QueueBuffer *pTxQueue,
 														UART_HandleTypeDef *huart_x)
 {
@@ -1084,7 +1485,8 @@ void Usart_COMMON_DMA_SendFUN_ALL(void){
 //	uint8_t test_buf[] = "test2";
 //UART_COMMON_Instance_SendArray_DMA(&COM01_com485Inst, test_buf, 5U);
 	#if USE_COM01_COM485_FUN	
-	UART_COMMON_Instance_SendArray_DMA(&COM01_com485Inst,(uint8_t *)"test1", 5U);
+//	UART_COMMON_Instance_SendArray_DMA(&COM01_com485Inst,(uint8_t *)"test1", 5U);
+//	UART_COMMON_Instance_SendArray_DMA(&COM01_com485Inst,NULL, 0);
 	#endif
 	#if USE_COM02_COM485_FUN	
 	UART_COMMON_Instance_SendArray_DMA(&COM02_com485Inst,(uint8_t *)"test2", 5U);
@@ -1099,7 +1501,7 @@ void Usart_COMMON_DMA_SendFUN_ALL(void){
 	UART_COMMON_Instance_SendArray_DMA(&COM05_com485Inst,(uint8_t *)"test5", 5U);
 	#endif
 	#if USE_COM06_COM485_FUN	
-//	UART_COMMON_Instance_SendArray_DMA(&COM06_com485Inst,(uint8_t *)"test6", 5U);
+	UART_COMMON_Instance_SendArray_DMA(&COM06_com485Inst,NULL, 0);
 	#endif
 //	HAL_UART_Transmit_DMA(COM01_com485Inst.huart_handle,(uint8_t *)"test3", 5U);
 //	COM01_485_cbCfg.U485ComSendAllFunc(&COM01_com485Inst,NULL, 0U);

@@ -55,9 +55,10 @@ extern "C" {
 //#define MAX_RING_BUFF_SIZE MAX_BUF_R_SIZE*8
 ////#define MAX_RING_BUFF_SIZE    MAX_BUF_SIZE
 
-#define MAX_BUF_COM01_R_SIZE 					20  //如果用SCB_CleanInvalidateDCache_by_Addr，需要MAX_BUF_R_SIZE比接收数据最大值大1
-#define MAX_RING_BUFF_COM01_SIZE 			MAX_BUF_COM01_R_SIZE*3
-
+#define MAX_BUF_COM01_R_SIZE 					COM01_UNIFIED_FRAME_MAX_LEN  //如果用SCB_CleanInvalidateDCache_by_Addr，需要MAX_BUF_R_SIZE比接收数据最大值大1
+#define MAX_RING_BUFF_COM01_SIZE 			(COM01_UNIFIED_FRAME_MAX_LEN * 4U)
+//#define MAX_BUF_COM06_R_SIZE            COM06_UNIFIED_FRAME_MAX_LEN
+//#define MAX_RING_BUFF_COM06_SIZE        (COM06_UNIFIED_FRAME_MAX_LEN * 4U)
 
 #define DMA_COM01_USARTx 														USART_COM01_COM485
 #define USARTx_DMA_COM01_IRQHandler                 USART_COM01_COM485_IRQHandler
@@ -90,7 +91,7 @@ extern "C" {
 
 
 
-#define MAX_BUF_COM02_R_SIZE 					20  //如果用SCB_CleanInvalidateDCache_by_Addr，需要MAX_BUF_R_SIZE比接收数据最大值大1
+#define MAX_BUF_COM02_R_SIZE 					32  //如果用SCB_CleanInvalidateDCache_by_Addr，需要MAX_BUF_R_SIZE比接收数据最大值大1
 #define MAX_RING_BUFF_COM02_SIZE 			MAX_BUF_COM02_R_SIZE*3
 
 
@@ -121,8 +122,8 @@ extern "C" {
 //*********************************
 
 
-#define MAX_BUF_COM03_R_SIZE 					20  //如果用SCB_CleanInvalidateDCache_by_Addr，需要MAX_BUF_R_SIZE比接收数据最大值大1
-#define MAX_RING_BUFF_COM03_SIZE 			MAX_BUF_COM03_R_SIZE*3
+#define MAX_BUF_COM03_R_SIZE 					32  //如果用SCB_CleanInvalidateDCache_by_Addr，需要MAX_BUF_R_SIZE比接收数据最大值大1
+#define MAX_RING_BUFF_COM03_SIZE 			MAX_BUF_COM03_R_SIZE*4
 
 
 typedef struct
@@ -162,8 +163,8 @@ typedef struct
 
 
 
-#define MAX_BUF_COM04_R_SIZE 					20  //如果用SCB_CleanInvalidateDCache_by_Addr，需要MAX_BUF_R_SIZE比接收数据最大值大1
-#define MAX_RING_BUFF_COM04_SIZE 			MAX_BUF_COM04_R_SIZE*3
+#define MAX_BUF_COM04_R_SIZE 					32  //如果用SCB_CleanInvalidateDCache_by_Addr，需要MAX_BUF_R_SIZE比接收数据最大值大1
+#define MAX_RING_BUFF_COM04_SIZE 			MAX_BUF_COM04_R_SIZE*4
 
 
 
@@ -195,8 +196,8 @@ typedef struct
 
 
 
-#define MAX_BUF_COM05_R_SIZE 					30  //如果用SCB_CleanInvalidateDCache_by_Addr，需要MAX_BUF_R_SIZE比接收数据最大值大1
-#define MAX_RING_BUFF_COM05_SIZE 			MAX_BUF_COM05_R_SIZE*3
+#define MAX_BUF_COM05_R_SIZE 					32  //如果用SCB_CleanInvalidateDCache_by_Addr，需要MAX_BUF_R_SIZE比接收数据最大值大1
+#define MAX_RING_BUFF_COM05_SIZE 			MAX_BUF_COM05_R_SIZE*4
 
 
 
@@ -230,7 +231,7 @@ typedef struct
 //#define MAX_BUF_COM06_R_SIZE 					200  //如果用SCB_CleanInvalidateDCache_by_Addr，需要MAX_BUF_R_SIZE比接收数据最大值大1
 //#define MAX_RING_BUFF_COM06_SIZE 			MAX_BUF_COM06_R_SIZE*3
 #define MAX_BUF_COM06_R_SIZE            COM06_UNIFIED_FRAME_MAX_LEN
-#define MAX_RING_BUFF_COM06_SIZE        (COM06_UNIFIED_FRAME_MAX_LEN * 3U)
+#define MAX_RING_BUFF_COM06_SIZE        (COM06_UNIFIED_FRAME_MAX_LEN * 4U)
 
 
 #define DMA_COM06_USARTx 														USART_COM06_COM485

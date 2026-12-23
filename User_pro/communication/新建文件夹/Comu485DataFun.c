@@ -29,6 +29,7 @@ extern str_CommSlaveAskState GV_CommSlaveAskState;
 
 extern str_HardwareState GV_HardwareState; 
 
+extern str_ScreenSettingDataState GV_ScreenSettingDataState;
 
 void s485GetData_Dispose(uint8_t** p_data,uint8_t num){
 
@@ -152,8 +153,23 @@ void s485_SendSlaveAskdataAfter50MS(void){
 					 return;
  }
     }
-					
-GV_CommSlaveAskState.A_Addr=GV_HardwareState.hard_board_nowActive;
+
+
+// 取后12位
+
+uint8_t bitPos = findLowestSetBit(GV_ScreenSettingDataState.Set_Bat_SingleBattRun[i]);
+if (bitPos != 0)
+{
+    GV_CommSlaveAskState.A_Addr = (uint16_t)((GV_HardwareState.hard_board_nowActive - 1) * 12U + (bitPos ));
+}else{
+
+SYSTEM_DEBUG(" error +++\n ");//GV_ScreenSettingDataState.Set_Bat_SingleBattRun[i]全为0，但GV_HardwareState.hard_board_HightActiveBitNum与之不符，就是改板不对。
+
+}
+
+
+		
+//GV_CommSlaveAskState.A_Addr=GV_HardwareState.hard_board_nowActive;
 //	SYSTEM_DEBUG(" nnn   3");
 	
 //GV_CommSlaveAskState.A_Addr=4;//*******123456789

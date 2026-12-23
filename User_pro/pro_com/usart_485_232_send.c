@@ -87,14 +87,15 @@ void com_uart485_write_cmd_print(uint8_t *data,uint16_t size, uint8_t cmd,uint8_
 	
 	//SYSTEM_DEBUG("crc2=0x%x 0x%x 0x%x",crc16_res,frame[size + 5],frame[size + 6]);
 	//SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t*)frame,size + 6,"crc =");
-		if(debugprint==1){
-	SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t*)frame,size + 6,"485 send TO slave ***----- %d----",GetSysRunTime());
+		if(debugprint!=0){
+	SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t*)frame,size + 6,"485 send TO slave ***----- %d-%d----",debugprint,GetSysRunTime());
 	}
 //	_485_A_TX_EN();
 	//DelayNclock(200);
 //	Usart_SendArray(USART_485_A,frame,size + 6);
 //	Usart_DW_SendArray(&huart_COM_DW_Handle,frame,size*2 + 8);
-	UART_COMMON_Instance_SendArray_DMA(&UART_485_comInst,frame, size + 6);
+	UART_COMMON_Instance_SendArray_DMA(&COM01_com485Inst,frame, size + 6);
+//	UART_COMMON_Instance_SendArray_DMA(&COM01_com485Inst,(uint8_t *)"test1", 5U);
 	//DelayNclock(200);
 //		if(OverGetRX){
 //	_485_A_RX_EN();
@@ -117,6 +118,30 @@ free(frame);
 	frame = NULL;
 	//myfree(SRAMIN, frame);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

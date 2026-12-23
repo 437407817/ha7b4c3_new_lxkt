@@ -19,7 +19,7 @@
 #include "./service/StopMechineFun.h"
 #include "./TaskFun.h"
 #include "./TaskSema.h"
-#include "./controller/TaskSingleWork.h"
+#include "./TaskSingleWork.h"
 #include "./service/MiddleTransferFun.h"
 #include "./project_API/hardware_interface_api.h"   
 

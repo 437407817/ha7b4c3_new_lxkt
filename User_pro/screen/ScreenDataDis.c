@@ -117,7 +117,7 @@ switch(addr){
 	case EM_SYS_SET_YEAR:    PageSysTimeSettingSave(Concise_num,p_Concise_p_data);  break;
 	
 	
-	case EM_Button_Language_Select: *(*p_data+1)==0?(GV_ScreenSetRunBoardState.Set_NowShowLanguage=0):(GV_ScreenSetRunBoardState.Set_NowShowLanguage=1); 
+	case EM_Button_Language_Select: *(*p_Concise_p_data+1)==0?(GV_ScreenSetRunBoardState.Set_NowShowLanguage=0):(GV_ScreenSetRunBoardState.Set_NowShowLanguage=1); 
 //	SYSTEM_DEBUG("\n GV_ScreenSetRunBoardState.Set_NowShowLanguage=%d %d\n",GV_ScreenSetRunBoardState.Set_NowShowLanguage,*(*p_data+1));
 	break;
 	
@@ -175,7 +175,7 @@ for(uint8_t ici=0;ici<GV_HardwareState.hard_board_count;ici++){
 //	GV_ComuBoardState.screenBatVolComuState[ici].SC_Minvol,		GV_ComuBoardState.screenBatVolComuState[ici].SC_MaxDiffvol);
 
 
-	DW_SCREEN_write_cmd_print(EM_VOL_01_01+EM_VOL_JUMP*ici,GV_ComuBoardState.screenBatVolComuState[ici].SC_Vol,sizeof(str_ScreenBatVolComuState)/2,1);
+	DW_SCREEN_write_cmd_print(EM_VOL_01_01+EM_VOL_JUMP*ici,GV_ComuBoardState.screenBatVolComuState[ici].SC_Vol,sizeof(str_ScreenBatVolComuState)/2,0);
 //		SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t*)GV_ComuBoardState.screenBatVolComuState[ici].SC_Vol,sizeof(str_ScreenBatVolComuState)," ***-*--*-  Usart_SendArray data =%d",ici);
 //	}
 
@@ -232,7 +232,7 @@ for(uint16_t i=0;i<4;i++){
 }
 	
 	//Setboadnumfun();//ÉèÖÃ°åÊýÁ¿
-	DW_SCREEN_write_cmd_print(EM_SaveSettingFrom,GV_ScreenSettingDataState.Set_Bat_SingleBattRun,EEPROM_SettingSaveDataCount/2,1);
+	DW_SCREEN_write_cmd_print(EM_SaveSettingFrom,GV_ScreenSettingDataState.Set_Bat_SingleBattRun,EEPROM_SettingSaveDataCount/2,0);
 	
 //	void* frame=&GV_ScreenSettingDataState.Set_Bat_SingleBattRun;
 //	

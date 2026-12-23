@@ -42,7 +42,7 @@
 
 #include "./service/StandbyMechineFun.h"
 #include "./service/Workled.h"
-#include "./controller/TaskSingleWork.h"
+#include "./TaskSingleWork.h"
 #include "./service/SlaveSend.h"
 //#include "./service/StopMechineFun.h"
 //#include "./service/ActiveMechineFun.h"
@@ -169,7 +169,7 @@ if(GV_ScreenSetRunBoardState.Set_ChargeStateSelect[i]>EM_SC_CONSTANTCURRENT_BALA
 	RunWorkMode_ChangeIn( i);
 //SYSTEM_DEBUG("\n SCREEN  %d  ICON IS  %d \n",i,GV_ScreenSetRunBoardState.Set_ChargeStateSelect[i]);
 //SCREEN_write_cmd_print(EM_Icon_Mode_Select_1+i,&GV_ScreenSetRunBoardState.Set_ChargeStateSelect[i],1,0);//修改屏幕的模式图标
-DW_SCREEN_write_cmd_print(EM_Icon_Mode_Select_1+i,&GV_ScreenSetRunBoardState.Set_ChargeStateSelect[i],1,1);//修改屏幕的模式图标
+DW_SCREEN_write_cmd_print(EM_Icon_Mode_Select_1+i,&GV_ScreenSetRunBoardState.Set_ChargeStateSelect[i],1,0);//修改屏幕的模式图标
 //SYSTEM_DEBUG("\n SCREEN  %d  ICON IS  0X%X \n",GV_ScreenSetRunBoardState.Set_ChargeStateSelect[i],EM_Icon_Mode_Select_1+i);
 }
 }
@@ -684,7 +684,7 @@ for(uint8_t i=0;i<8;i++){
 		(OldGV_ScreenSettingDataState.Set_Bat_SingleBattRun[i]!=GV_ScreenSettingDataState.Set_Bat_SingleBattRun[i])||
 	(OldGV_ScreenSettingDataState.Set_Bat_Run_Vol_difference[i]!=GV_ScreenSettingDataState.Set_Bat_Run_Vol_difference[i])||
 	(OldGV_ScreenSettingDataState.Set_Bat_RunCount_polar[i]!=GV_ScreenSettingDataState.Set_Bat_RunCount_polar[i])||
-	(OldGV_ScreenSettingDataState.Set_Bat_BattNum[i]!=GV_ScreenSettingDataState.Set_Bat_BattNum[i])||
+//	(OldGV_ScreenSettingDataState.Set_Bat_BattNum[i]!=GV_ScreenSettingDataState.Set_Bat_BattNum[i])||
 	(OldGV_ScreenSettingDataState.Set_Bat_UpperLimitParallelVol[i]!=GV_ScreenSettingDataState.Set_Bat_UpperLimitParallelVol[i])||
 	(OldGV_ScreenSettingDataState.Set_Bat_UpperAlarmParallelVol[i]!=GV_ScreenSettingDataState.Set_Bat_UpperAlarmParallelVol[i])||
 	(OldGV_ScreenSettingDataState.Set_Bat_LowVoltageAlarm[i]!=GV_ScreenSettingDataState.Set_Bat_LowVoltageAlarm[i])||
@@ -703,7 +703,7 @@ for(uint8_t i=0;i<8;i++){
 //	(OldGV_ScreenSettingDataState.Set_Bat_ChargeCurrent_xmA[i]!=GV_ScreenSettingDataState.Set_Bat_ChargeCurrent_xmA[i])||
 //	(OldGV_ScreenSettingDataState.Set_Bat_StopCapacity[i]!=GV_ScreenSettingDataState.Set_Bat_StopCapacity[i])||
 //	(OldGV_ScreenSettingDataState.Set_Bat_StopTime[i]!=GV_ScreenSettingDataState.Set_Bat_StopTime[i]
-		
+
 	memcpy(&GV_ScreenSettingDataState.Set_Bat_SingleBattRun,&TMP_EEpromSettingState.EEP_Bat_SingleBattRun,48);
 	memcpy(&GV_ScreenSettingDataState.Set_Bat_BattNum,&TMP_EEpromSettingState.EEP_Bat_BattNum,144);
 		
@@ -752,6 +752,22 @@ GV_CommSendToSlaveBoardState.Effective=0x0f;
 
 }
 	
+for (uint8_t i = 0; i < 8; i++)
+{
+    uint16_t val = GV_ScreenSettingDataState.Set_Bat_SingleBattRun[i];
+    // 只保留低 12 位
+    val &= 0x0FFF;
+    // 统计置 1 的 bit 数量
+    uint8_t cnt = 0;
+    for (uint8_t bit = 0; bit < 12; bit++)
+    {
+        if (val & (1U << bit))
+        {
+            cnt++;
+        }
+    }
+    GV_ScreenSettingDataState.Set_Bat_BattNum[i] = cnt;
+}
 
 
 
@@ -797,7 +813,7 @@ SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t *)GV_ScreenSetRunBoardState.Set_ChargeStateS
 //		delay_ms(200);
 //	}
 SendCommu485data();
-	SYSTEM_DEBUG("\n **********here ");
+	SYSTEM_DEBUG("\n **********here ----------%d",GV_ScreenSetRunBoardState.Set_NowShowLanguage);
 	//extern str_EEpromSettingState TMP_EEpromSettingState;
 	
 	StartWork_ClearBuffDataInit();
@@ -1415,7 +1431,7 @@ void ScreenJumpToMainPage(void){
 GV_ScreenCommu.ScreenAddr = EM_PAGE_ADDRESS;
 		GV_ScreenCommu.ScreenDataSize=2;
 		 GV_ScreenCommu.ScreenData =Array_Page_Language;
-		 DW_SCREEN_write_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize,1);//切换页面7
+		 DW_SCREEN_write_cmd_print(GV_ScreenCommu.ScreenAddr,GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize,0);//切换页面7
 SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t *)GV_ScreenCommu.ScreenData,GV_ScreenCommu.ScreenDataSize*2,"*****JUMP TO****pagemain *******");
 }
 

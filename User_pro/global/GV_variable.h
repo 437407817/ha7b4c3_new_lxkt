@@ -86,8 +86,8 @@ extern STR_SEND_SETTING_DATA_t GV_send_setting_bigdata;
 #define EEPROM_SYS_SettingSaveDataCount 6
 
 
-#define ASK_SLAVE_NOTWORK_DUTY_TIME   2000
-#define ASK_SLAVE_WORK_DUTY_TIME   4000
+#define ASK_SLAVE_NOTWORK_DUTY_TIME   (3000*14)
+#define ASK_SLAVE_WORK_DUTY_TIME   (4000*14)
 
 
 typedef struct ScreenCommu_ITEM
@@ -482,7 +482,7 @@ str_GetSlaveUpdloadState getSlaveUpdloadState[BOARD_COUNT];
 str_ScreenBatVolComuState screenBatVolComuState[BOARD_COUNT];  //发送给屏幕的
 str_ScreenBatCapComuState  screenBatCapComuState[BOARD_COUNT];
 //uint16_t  com_   ///多少次接收从机数据未收到中，则报某机通信故障.
-uint8_t	commu_overtime[BOARD_COUNT];
+uint8_t	commu_overtime[48];
 //uint8_t commu_ErrorOvertimeBOARD;   ///0通信正常,其他：板号
 uint16_t commu_ErrorBatteryNo;	///故障电池号
 //uint16_t commu_SC_ErrorType[4];	//其他故障类型	故障类型。0=正常；1=并充过压；2=并放欠压；3=电池断线；4=并充过流；5=并放过流；6=串充过流；7=串充过压；8=串放过流；9=串放过压
@@ -751,7 +751,7 @@ void initGV_variable(void);
 uint8_t checkNeedStateNotEquRealState(void);
 void Setboadnumfun(void);
 
-
+void AskUploadDataovertimefun(void);
 
 extern str_SendSlaveDownloadState	GV_SendSlaveDownloadState;
 extern str_SendSlaveDownloadState	GV_BigD_SendSlaveDownloadState;
