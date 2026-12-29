@@ -10,15 +10,25 @@
 
 #if c485_232_CRC16
 #define PACKET_DATA_LEN_MIN             20
-#define PACKET_DATA_LEN_MAX             (COM06_UNIFIED_FRAME_MAX_LEN - 4U)  /* 留4字节冗余，readBuf[PACKET_DATA_LEN_MAX + 4U] 正好等于基准值 */
+#define PACKET_DATA_LEN_MAX             (COM01_UNIFIED_FRAME_MAX_LEN - 4U)  /* 留4字节冗余，readBuf[PACKET_DATA_LEN_MAX + 4U] 正好等于基准值 */
 #define PACKET_SCREEN_DATA_LEN_MIN      11
 #define PACKET_SCREEN_DATA_LEN_MAX      COM06_UNIFIED_FRAME_MAX_LEN
+
+
+
+
 #else
 #define PACKET_DATA_LEN_MIN             10
 #define PACKET_DATA_LEN_MAX             (COM06_UNIFIED_FRAME_MAX_LEN - 4U)
 #define PACKET_SCREEN_DATA_LEN_MIN      11
 #define PACKET_SCREEN_DATA_LEN_MAX      COM06_UNIFIED_FRAME_MAX_LEN
 #endif
+
+
+
+
+
+
 
 #define MAX_BUF_SIZE           (PACKET_DATA_LEN_MAX * 2)										//
 

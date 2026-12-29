@@ -86,8 +86,11 @@ extern STR_SEND_SETTING_DATA_t GV_send_setting_bigdata;
 #define EEPROM_SYS_SettingSaveDataCount 6
 
 
-#define ASK_SLAVE_NOTWORK_DUTY_TIME   (3000*14)
-#define ASK_SLAVE_WORK_DUTY_TIME   (4000*14)
+#define ASK_SLAVE_NOTWORK_DUTY_TIME   (3000*1)
+#define ASK_SLAVE_WORK_DUTY_TIME   (4000*1)
+#define ASK_UPLOAD_OVER_TIME_TIME   (700*1)
+#define ASK_UPLOAD_DMA_USART_TIME   (200*1)
+
 
 
 typedef struct ScreenCommu_ITEM

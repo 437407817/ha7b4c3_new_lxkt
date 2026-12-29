@@ -29,7 +29,7 @@
 
 
 #define FUNC_DATA_IDX          3                  //功能字数组下标
-#define SLAVE_CTRL_CODE          0x82               //功能字
+#define SLAVE_485_CTRL_CODE          0x10               //功能字
 
 #define SLAVE_SCREEN_GET_CTRL_CODE          0x83               //功能字
 
@@ -302,8 +302,8 @@ void Usart485CommonComTask(UartComInstance *pInst,
             continue;
         }
 #endif
-//SYSTEM_INFO("0x%02X ----", readBuf[0]);
-        if (readBuf[FUNC_DATA_IDX] == SLAVE_CTRL_CODE)
+//SYSTEM_INFO("---0x%02X ----", readBuf[0]);
+        if (readBuf[FUNC_DATA_IDX] == SLAVE_485_CTRL_CODE)
         {
             if(pInst->pSlaveProcCb != NULL)
             {
@@ -400,7 +400,7 @@ void Usart485CommonCom01Task(UartComInstance *pInst,
         }
 #endif
 //SYSTEM_INFO("0x%02X ----", readBuf[0]);
-        if (readBuf[FUNC_DATA_IDX] == SLAVE_CTRL_CODE)
+        if (readBuf[FUNC_DATA_IDX] == SLAVE_485_CTRL_CODE)
         {
             if(pInst->pSlaveProcCb != NULL)
             {

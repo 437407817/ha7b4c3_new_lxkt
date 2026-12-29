@@ -23,7 +23,7 @@ void COM01dataswitch(uint8_t num,uint8_t** p_data,uint8_t Concise_num,uint8_t** 
 //	uint16_t num_t=num-2;
 
 	
-	SYSTEM_DEBUG_ARRAY_MESSAGE(*p_data,num,"   screen_get Commandcode =%x %d",Commandcode,num);
+	SYSTEM_DEBUG_ARRAY_MESSAGE(*p_data,num,"   485_get Commandcode =%x %d",Commandcode,num);
 //	SYSTEM_DEBUG_ARRAY_MESSAGE(*p_Concise_p_data,Concise_num,"   screen_get Concise_ADDR =%x %d",addr,Concise_num);
 //	num-=5;
 switch(Commandcode){
