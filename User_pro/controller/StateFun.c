@@ -39,7 +39,7 @@
 #include "./power/bsp_power.h"
 #include "./service/DisposeDataFun.h"
 #include "./communication/SD_485DataFun.h"
-
+#include "./screen/ScreenSendFun.h"
 #include "./service/StandbyMechineFun.h"
 #include "./service/Workled.h"
 #include "./TaskSingleWork.h"
@@ -812,7 +812,7 @@ SYSTEM_DEBUG_ARRAY_MESSAGE((uint8_t *)GV_ScreenSetRunBoardState.Set_ChargeStateS
 //	comu_Sendslave_Rundata();
 //		delay_ms(200);
 //	}
-SendCommu485data();
+SendCommu485data(EM_RunState_SendPar);
 	SYSTEM_DEBUG("\n **********here ----------%d",GV_ScreenSetRunBoardState.Set_NowShowLanguage);
 	//extern str_EEpromSettingState TMP_EEpromSettingState;
 	

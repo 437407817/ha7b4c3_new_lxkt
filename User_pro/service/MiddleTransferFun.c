@@ -5,7 +5,7 @@
 
  #include "./sys/sysio.h"
   
-
+#include "./global/GV_enum.h" 
 #include "./io/bsp_io_output.h" 
 
 #include "./project_API/hardware_interface_api.h"   
@@ -17,7 +17,7 @@
 
 extern str_CommSendToSlaveBoardState GV_CommSendToSlaveBoardState;
 extern str_SendSlaveDownloadState	GV_SendSlaveDownloadState;
-
+extern str_ScreenSetRunState GV_ScreenSetRunBoardState;
 /*
 typedef struct 
 {
@@ -147,7 +147,7 @@ void Pack_BoardRun_To_DownloadSingleBattRun(void)
  *  StopTime[]              → StopTime[]
  *  S_Run + SingleBattRun   → SingleBattRun（按之前打包逻辑，板0~3）
  */
-void CopyAndPack_SlaveStateTransfer(void)
+void CopyAndPack_SlaveStateTransfer(uint8_t now_mode)
 {
     uint8_t board_no;
     uint8_t batt_bit;
@@ -183,7 +183,7 @@ void CopyAndPack_SlaveStateTransfer(void)
         uint16_t batt_valid_bits = GV_CommSendToSlaveBoardState.SingleBattRun[board_no];
         uint8_t  run_mode        = GV_CommSendToSlaveBoardState.S_Run[board_no];
         uint32_t pack_val        = 0U;
-
+				
         if (run_mode > 3U)
         {
             run_mode = 0U;
@@ -199,15 +199,27 @@ void CopyAndPack_SlaveStateTransfer(void)
         }
 
         GV_SendSlaveDownloadState.SingleBattRun[board_no] = pack_val;
+//				if(now_mode==EM_RunState_SendPar){
+//				GV_SendSlaveDownloadState.Run[board_no]= EM_RunState_SendPar;
+//				}else if(now_mode==EM_RunState_ShutOfResume){
+//				GV_SendSlaveDownloadState.Run[board_no]= EM_RunState_ShutOfResume;
+//				}
+				
+				if(now_mode==EM_RunState_Run){
+				GV_SendSlaveDownloadState.Run[board_no]= GV_ScreenSetRunBoardState.Set_NowSingleRunState[board_no];
+				}else{
+				GV_SendSlaveDownloadState.Run[board_no]= now_mode;
+				}
+				
     }
 }
 
 
 
-void SendCommu485data(void){
+void SendCommu485data(uint8_t now_mode){
 
 
-CopyAndPack_SlaveStateTransfer();
+CopyAndPack_SlaveStateTransfer(now_mode);
 //	comu_Sendslave_Rundata();
 com_uart485_write_cmd_print(&GV_SendSlaveDownloadState.Addr, sizeof(GV_SendSlaveDownloadState), CTRL_CODE_SET,0,2);
 	

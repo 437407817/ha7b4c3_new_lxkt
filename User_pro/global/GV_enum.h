@@ -68,8 +68,9 @@ EM_HW_LOSEPOWER_PARA=5,	//¶Ïµç»Ö¸´
 enum RunStateType{
 EM_RunState_Stop=0,
 EM_RunState_Run=1,
-
 	
+EM_RunState_ShutOfResume=7,	
+EM_RunState_SendPar=8,	
 };	
 	
 	
@@ -99,7 +100,7 @@ EM_Print=1,
 
 
 
-
+	
 
 
 

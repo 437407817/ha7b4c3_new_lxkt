@@ -8,7 +8,7 @@
 #include "./global/GV_variable.h" 
 
 
-void SendCommu485data(void);
+void SendCommu485data(uint8_t now_mode);
 
 
 #endif /* __WORKLED_H */

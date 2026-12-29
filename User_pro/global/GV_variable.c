@@ -29,7 +29,7 @@
 #include "./service/DisposeDataFun.h"
 #include "./service/Comu485DataFun.h"
 //STR_SEND_RUN_DATA_t GV_send_run_state_data;
-
+#include "./service/MiddleTransferFun.h"
 //STR_SEND_RUN_DATA_t GV_send_run_state_bigdata;
 
 
@@ -214,7 +214,7 @@ GV_ComuBoardState.commu_finishwork_Old_FLAG=0;
 //		delay_ms(100);
 //	}
 ScreenSettingParaSend();Delay(100);
-SendCommu485data();
+SendCommu485data(EM_RunState_SendPar);
 
 				DW_SCREEN_write_cmd_print(EM_Icon_Mode_Select_1,GV_ScreenSetRunBoardState.Set_ChargeStateSelect,8,0);
 			

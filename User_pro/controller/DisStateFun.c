@@ -245,7 +245,7 @@ void MaintainStateRun_SingleBoard_Stop(uint8_t launchboardnum,uint8_t ifsend){
 	}
 
 		if(ifsend==1){
-	SendCommu485data();
+	SendCommu485data(EM_RunState_Stop);
 	}
 
 
@@ -292,7 +292,7 @@ GV_ComuBoardState.commu_finishwork_Old_FLAG=0;
 GV_ComuBoardState.commu_needfinishwork_FLAG=0;
 	
 			if(ifsend==1){
-	SendCommu485data();
+	SendCommu485data(EM_RunState_Stop);
 	}
 	
 SYSTEM_INFO("\n **********ALLboardStop**********\n");
@@ -349,7 +349,7 @@ void MaintainState_lostPowerResume(void){
 //	comu_Sendslave_Rundata();
 //		delay_ms(200);
 //	}
-	SendCommu485data();
+	SendCommu485data(EM_RunState_ShutOfResume);
 	SYSTEM_DEBUG("\n **********here ");
 	//SD_BeginSave_Fun();
 	
