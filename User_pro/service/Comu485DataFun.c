@@ -79,7 +79,7 @@ void Convert_BatState_To_BoardState(void)
     uint8_t firstErrIdx;
     uint8_t foundErr = 0U;
 
-    for (boardIdx = 0U; boardIdx < BOARD_COUNT; boardIdx++)
+    for (boardIdx = 0U; boardIdx < BOARD_COUNT_CHANGE; boardIdx++)
     {
         str_GetSlaveUpdloadState *pBoard = &GV_ComuBoardState.getSlaveUpdloadState[boardIdx];
         pBoard->BS_BattWrokingStatus    = 0U;
@@ -155,6 +155,106 @@ void Convert_BatState_To_BoardState(void)
     }
 }
 
+//#define BOARD_COUNT 4U
+#define BAT_PER_BOARD 12U
+#define TOTAL_BAT_COUNT (BOARD_COUNT_CHANGE * BAT_PER_BOARD)
+
+/**
+ * @brief 更新指定电池的数据和状态位
+ * @param battNo 电池号，范围 1~48
+ * @return 0=成功；1=电池号非法
+ */
+uint8_t Convert_BatState_To_BoardStatebyID(uint8_t battNo)
+{
+    uint8_t globalBatIdx;
+    uint8_t boardIdx;
+    uint8_t batIdxInBoard;
+    uint16_t bitMask;
+    str_GetSlaveBatState *pSrc;
+    str_GetSlaveUpdloadState *pDst;
+
+    uint8_t firstErrIdx = 0U;
+    uint8_t foundErr = 0U;
+
+    /* 电池号必须是 1~48 */
+    if ((battNo < 1U) || (battNo > TOTAL_BAT_COUNT))
+    {
+        return 1U;
+    }
+
+    globalBatIdx = (uint8_t)(battNo - 1U);
+    boardIdx = globalBatIdx / BAT_PER_BOARD;
+    batIdxInBoard = globalBatIdx % BAT_PER_BOARD;
+    bitMask = (uint16_t)(1U << batIdxInBoard);
+
+    pSrc = &GV_GetSlaveBatState[globalBatIdx];
+    pDst = &GV_ComuBoardState.getSlaveUpdloadState[boardIdx];
+
+    /* 更新电压、电流、容量、能量 */
+    pDst->BS_Vol[batIdxInBoard]    = pSrc->Vol;
+    pDst->BS_Cur[batIdxInBoard]    = pSrc->Cur;
+    pDst->BS_Cap[batIdxInBoard]    = pSrc->Cap;
+    pDst->BS_Energy[batIdxInBoard] = pSrc->Energy;
+
+    /* 先清除该电池原来的三个状态位，保证互斥 */
+    pDst->BS_BattWrokingStatus   &= (uint16_t)~bitMask;
+    pDst->BS_BattDischargeStatus &= (uint16_t)~bitMask;
+    pDst->BS_BattCompleteStatus  &= (uint16_t)~bitMask;
+
+    /* 按当前电池状态重新设置 */
+    if ((pSrc->WorkStatus == 4U) ||
+        (pSrc->WorkStatus == 5U) ||
+        (pSrc->WorkStatus == 6U) ||
+        (pSrc->WorkStatus == 8U))
+    {
+        pDst->BS_BattCompleteStatus |= bitMask;
+    }
+    else if (pSrc->Cur > 0)
+    {
+        pDst->BS_BattWrokingStatus |= bitMask;
+    }
+    else if (pSrc->Cur < 0)
+    {
+        pDst->BS_BattDischargeStatus |= bitMask;
+    }
+    else
+    {
+        /* Cur == 0：三个状态位保持清除 */
+    }
+
+    /* 每次更新后重新查找全局第一个故障 */
+    for (globalBatIdx = 0U; globalBatIdx < TOTAL_BAT_COUNT; globalBatIdx++)
+    {
+        if (GV_GetSlaveBatState[globalBatIdx].ErrorType != 0U)
+        {
+            firstErrIdx = globalBatIdx;
+            foundErr = 1U;
+            break;
+        }
+    }
+
+    /* 先清除四块板的故障信息，再写入全局第一个故障 */
+    for (boardIdx = 0U; boardIdx < BOARD_COUNT_CHANGE; boardIdx++)
+    {
+        GV_ComuBoardState.getSlaveUpdloadState[boardIdx].BS_ErrorType = 0U;
+        GV_ComuBoardState.getSlaveUpdloadState[boardIdx].BS_ErrorBattNo = 0U;
+    }
+
+    if (foundErr != 0U)
+    {
+        uint8_t errBoardIdx = firstErrIdx / BAT_PER_BOARD;
+        str_GetSlaveBatState *pErrBat =
+            &GV_GetSlaveBatState[firstErrIdx];
+
+        GV_ComuBoardState.getSlaveUpdloadState[errBoardIdx].BS_ErrorType =
+            pErrBat->ErrorType;
+
+        GV_ComuBoardState.getSlaveUpdloadState[errBoardIdx].BS_ErrorBattNo =
+            pErrBat->Addr;
+    }
+
+    return 0U;
+}
 
 
 
@@ -270,6 +370,7 @@ GV_ComuBoardState.commu_overtime[(**p_data)-1]=0;
 //SYSTEM_DEBUG_ARRAY_MESSAGE(&GV_ComuBoardState.getSlaveUpdloadState[(**p_data)-1].BS_Addr,num,"   cc_data ");
 
 GV_CommSlaveAskState.A_Addr=(**p_data);
+Convert_BatState_To_BoardStatebyID(GV_CommSlaveAskState.A_Addr);
 //int i;
 //	SYSTEM_DEBUG("\n ----ppp  ,%d ,%d \n",GV_HardwareState.hard_board_nowActive,GV_HardwareState.hard_board_whichIsActiveBit);
 //    for ( i = 0; i < GV_HardwareState.hard_board_count; i++) {
