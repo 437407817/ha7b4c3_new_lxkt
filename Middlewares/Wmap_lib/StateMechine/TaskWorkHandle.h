@@ -38,7 +38,7 @@ void Handle_QUEUE_USART_COMMON_GETBUFF_PRINT(void);
 void Handle_letter_Shell_NoOsWhile(void);
 
 void Handle_COMMON_DMA_USART_COM01_Send(void);
-
+void Handle_COMMON_DMA_USART_COM06_Send(void);
 #endif /* __TASKSINGLEWORK_H */
 
 

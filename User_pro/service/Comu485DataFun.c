@@ -195,7 +195,9 @@ uint8_t Convert_BatState_To_BoardStatebyID(uint8_t battNo)
     pDst->BS_Cur[batIdxInBoard]    = pSrc->Cur;
     pDst->BS_Cap[batIdxInBoard]    = pSrc->Cap;
     pDst->BS_Energy[batIdxInBoard] = pSrc->Energy;
-
+		
+SYSTEM_DEBUG(" pSrc->Vol: %d %d %d %d",pSrc->Vol,boardIdx,batIdxInBoard,(uint16_t)(GV_ComuBoardState.getSlaveUpdloadState[boardIdx].BS_Vol[batIdxInBoard]));
+		
     /* 先清除该电池原来的三个状态位，保证互斥 */
     pDst->BS_BattWrokingStatus   &= (uint16_t)~bitMask;
     pDst->BS_BattDischargeStatus &= (uint16_t)~bitMask;
@@ -367,10 +369,14 @@ SYSTEM_ERROR("\n  error Addr= %d, BS_ErrorType=%d \n",GV_GetSlaveBatState[(**p_d
 
 
 GV_ComuBoardState.commu_overtime[(**p_data)-1]=0;
-//SYSTEM_DEBUG_ARRAY_MESSAGE(&GV_ComuBoardState.getSlaveUpdloadState[(**p_data)-1].BS_Addr,num,"   cc_data ");
+
+
 
 GV_CommSlaveAskState.A_Addr=(**p_data);
 Convert_BatState_To_BoardStatebyID(GV_CommSlaveAskState.A_Addr);
+//SYSTEM_DEBUG(" pSrc->Vol: %d %d %d %d",pSrc->Vol,boardIdx,batIdxInBoard,(uint16_t)(GV_ComuBoardState.getSlaveUpdloadState[boardIdx].BS_Vol[batIdxInBoard]));
+//SYSTEM_DEBUG(" pSrc->-----: %d ",(uint16_t)(GV_ComuBoardState.getSlaveUpdloadState[0].BS_Vol[0]));
+//SYSTEM_DEBUG_ARRAY_MESSAGE(&GV_GetSlaveBatState[(**p_data)-1].Addr,num,"   GV_CommSlaveAskState.A_Addr =%d, ",GV_CommSlaveAskState.A_Addr);
 //int i;
 //	SYSTEM_DEBUG("\n ----ppp  ,%d ,%d \n",GV_HardwareState.hard_board_nowActive,GV_HardwareState.hard_board_whichIsActiveBit);
 //    for ( i = 0; i < GV_HardwareState.hard_board_count; i++) {

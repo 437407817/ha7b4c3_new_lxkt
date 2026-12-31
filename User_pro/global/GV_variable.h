@@ -90,7 +90,7 @@ extern STR_SEND_SETTING_DATA_t GV_send_setting_bigdata;
 #define ASK_SLAVE_WORK_DUTY_TIME   (4000*1)
 #define ASK_UPLOAD_OVER_TIME_TIME   (700*1)
 #define ASK_UPLOAD_DMA_USART_TIME   (200*1)
-
+#define ASK_UPLOAD_DMA_USART_SCREEN_TIME   (20*1)
 
 
 typedef struct ScreenCommu_ITEM

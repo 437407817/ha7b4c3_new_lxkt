@@ -214,6 +214,7 @@ if((*(p_data+1))==0x00F1){//°´Æô¶¯°´Å¥
 
 			
 			if(ActiveMechineFailure()==1){
+				SYSTEM_INFO("\n ActiveMechineFailure\n");
 			return;
 			
 			}

@@ -286,7 +286,7 @@ void StartWork_ClearBuffDataInit(void){
 	memcpy(&GV_ComuBoardState.commu_MachineStateMessage,&Array_WorkType_NowMessage,4*2);
 	memcpy(&GV_ComuBoardState.commu_MachineStateMessage_English,&Array_WorkType_NowMessage_English,ETE_Size*2);
 
-DW_SCREEN_write_cmd_print(EM_ALL_ErrorBoardNo,&GV_ComuBoardState.commu_ErrorBoardNo,13,0);//总板故障
+//--DW_SCREEN_write_cmd_print(EM_ALL_ErrorBoardNo,&GV_ComuBoardState.commu_ErrorBoardNo,13,0);//总板故障
 //SCREEN_write_cmd(EM_ALL_ErrorType_English,&GV_ComuBoardState.commu_ErrorBoardNo,10);	
 	
 		for(uint8_t i=0;i<BOARD_COUNT;i++){
@@ -309,6 +309,7 @@ void CopyVolDataToScreenStruct(void){
 //uint16_t boid=0;
 	GV_ComuBoardState.check_ErrorType_Nomal_FLAG=0;
 //GV_HardwareState.batterystate[ics].SumParallel_vol_Value=SumPvoltemp;
+//	SYSTEM_DEBUG(" pSrc  ==->--\\\\---: %d ",(uint16_t)(GV_ComuBoardState.getSlaveUpdloadState[0].BS_Vol[0]));
 	for(uint16_t ici=0;ici<BOARD_COUNT_CHANGE;ici++){
 	memcpy(&GV_ComuBoardState.screenBatVolComuState[ici].SC_Vol[0],&GV_ComuBoardState.getSlaveUpdloadState[ici].BS_Vol,12*2);//复制电压电流
 		

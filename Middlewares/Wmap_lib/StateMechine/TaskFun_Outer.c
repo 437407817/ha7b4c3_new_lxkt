@@ -78,7 +78,7 @@ TaskComps_t g_taskComps[] =
 		 
 						{0, 0,   ASK_UPLOAD_OVER_TIME_TIME, Disable,0 ,  AskUploadDataovertimefun},	
 						{0, 0,   ASK_UPLOAD_DMA_USART_TIME,  Disable,0,Handle_COMMON_DMA_USART_COM01_Send},  //多任务测试效果最佳
-			
+						{0, 0,   ASK_UPLOAD_DMA_USART_SCREEN_TIME,  Disable,0,Handle_COMMON_DMA_USART_COM06_Send},  //多任务测试效果最佳
 		 	#if TESTUsartCOMMONDMASendSaveAndSend
 //		 {0, 2000,   2000,  Disable,10,Handle_DMA_USART_Save},	//多任务测试效果最佳
 		  {0, 2000,   500,  Disable,10,Handle_COMMON_DMA_USART_Send},  //多任务测试效果最佳

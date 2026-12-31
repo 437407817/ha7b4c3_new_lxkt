@@ -73,7 +73,7 @@ typedef struct str_nood_data_buff {
 #define q_QUEUE_NODE_NUM_GROUP_5        (1*4) //缓冲队列的个数需要为2的幂,否则出错
 #define q_QUEUE_NODE_DATA_LEN_GROUP_5   (1 * 32*2)
 
-#define q_QUEUE_NODE_NUM_GROUP_6        (1*4) //缓冲队列的个数需要为2的幂,否则出错
+#define q_QUEUE_NODE_NUM_GROUP_6        (1*8) //缓冲队列的个数需要为2的幂,否则出错
 #define q_QUEUE_NODE_DATA_LEN_GROUP_6   (1 * COM06_UNIFIED_SEND_MAX_LEN)
 //#define creat_que(que_name, len)	\
 //    unsigned char que_buf_##que_name[len] = {0}; \

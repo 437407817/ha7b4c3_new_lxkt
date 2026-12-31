@@ -15,7 +15,7 @@
 
 
 
-
+// 5A A5 13 10 01 00 00 00 25 0B   00 00 00 00 00 00 00 00 18 00   1E B2
 
 void COM01dataswitch(uint8_t num,uint8_t** p_data,uint8_t Concise_num,uint8_t** p_Concise_p_data){
 
